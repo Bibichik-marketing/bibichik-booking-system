@@ -1,5 +1,7 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "This reservation has been updated by another Staff member. Please review the latest details.":{zh:"此预约已被另一位员工更新，请查看最新详情后再操作。",ms:"Tempahan ini telah dikemas kini oleh kakitangan lain. Sila semak butiran terkini."},
+ "Review latest details":{zh:"查看最新详情",ms:"Semak butiran terkini"},
  "New reservation needs attention":{zh:"新预约待处理",ms:"Tempahan baharu memerlukan perhatian"},
  "Review new Pending bookings. Sound repeats every 15 seconds until acknowledged or processed.":{zh:"请查看新的待审核预约。提示音每15秒重复，直至确认已阅或处理。",ms:"Semak tempahan Menunggu baharu. Bunyi berulang setiap 15 saat sehingga diakui atau diproses."},
  "Acknowledge":{zh:"确认已阅",ms:"Akui penerimaan"},

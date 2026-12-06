@@ -65,7 +65,7 @@ Disable the server push flag and external scheduler; then, with separate approva
 
 No live APNs/FCM sends, physical Home Screen installation, notification permissions, real device sound or hosted GoDaddy scheduler tests have been performed. These require separate approval. Existing automated tests and isolated SQL tests cover authorization and queue transitions; they do not certify Production backup recovery or full Supabase-platform disaster recovery.
 
-The npm audit reports existing critical advisories for Next 16.3.4 and cross-spawn, plus high severity for Zod 3.25.76 and moderate lint dependencies. These affected versions were already present before this change; web-push was not listed as vulnerable. A targeted dependency upgrade/security review is a release blocker. No force upgrade or unrelated breaking framework/schema migration was performed.
+The 6 December 2026 local security review upgraded Next and eslint-config-next to 16.5.0, cross-spawn to 7.1.2 and typescript-eslint to 8.74.0 within compatible major ranges. After explicit approval, Zod was upgraded to 4.6.7 with UUID/date-time compatibility fixes and regression coverage. The final npm audit reports zero known vulnerabilities. No automatic audit fix or force upgrade was performed. See zod4-upgrade.md and staff-pwa-production-review.md for evidence and remaining gates; live push activation is still NO-GO pending infrastructure, database and device acceptance.
 
 ## Local validation results
 

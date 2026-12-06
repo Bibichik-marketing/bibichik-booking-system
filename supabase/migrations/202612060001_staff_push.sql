@@ -28,7 +28,7 @@ end $$;
 create trigger staff_push_pending_insert after insert on public.reservations for each row execute function staff_push_private.capture();
 create function public.staff_push_state_v1() returns jsonb language plpgsql security definer set search_path='' as $$
 declare actor uuid:=staff_push_private.actor();
-begin return jsonb_build_object('subscribed',exists(select 1 from staff_push_private.subscriptions where user_id=actor and session_id=(current_setting('request.jwt.claims',true)::jsonb->>'session_id')::uuid),'enabled',coalesce((select enabled and enabled_since is not null from staff_push_private.config),false),'acknowledgedIds',coalesce((select jsonb_agg(e.reservation_id) from staff_push_private.events e join public.staff_members m on m.user_id=actor and m.active where e.ack_at>clock_timestamp()-interval '1 day' and (m.role='admin' or m.outlet_id=e.outlet_id)),'[]'::jsonb));end $$;
+begin return jsonb_build_object('subscribed',exists(select 1 from staff_push_private.subscriptions where user_id=actor and session_id=(current_setting('request.jwt.claims',true)::jsonb->>'session_id')::uuid),'enabled',coalesce((select enabled and enabled_since is not null from staff_push_private.config),false),'acknowledgedIds',coalesce((select jsonb_agg(e.reservation_id) from staff_push_private.events e join public.reservations r on r.id=e.reservation_id and r.status='Pending' and r.pending_expires_at>clock_timestamp() join public.staff_members m on m.user_id=actor and m.active where e.ack_at is not null and (m.role='admin' or m.outlet_id=e.outlet_id)),'[]'::jsonb));end $$;
 create function public.staff_push_subscribe_v1(subscription jsonb,language text) returns void language plpgsql security definer set search_path='' as $$
 declare actor uuid:=staff_push_private.actor();sid uuid:=(current_setting('request.jwt.claims',true)::jsonb->>'session_id')::uuid;ep text:=subscription->>'endpoint';
 begin
@@ -93,7 +93,7 @@ begin
  select sub.* into s from staff_push_private.subscriptions sub join auth.sessions a on a.id=sub.session_id and a.user_id=sub.user_id and (a.not_after is null or a.not_after>clock_timestamp()) where sub.user_id=d.user_id and(d.subscription_id is null or sub.id=d.subscription_id) order by sub.updated_at desc,sub.id limit 1;
  if not found then return null;end if;
  update staff_push_private.deliveries set subscription_id=s.id where id=d.id;
- return jsonb_build_object('deliveryId',d.id,'eventId',e.id,'kind',d.kind,'language',s.language,'subscription',jsonb_build_object('endpoint',s.endpoint,'keys',s.keys));
+ return jsonb_build_object('deliveryId',d.id,'eventId',e.id,'reservationId',e.reservation_id,'kind',d.kind,'language',s.language,'subscription',jsonb_build_object('endpoint',s.endpoint,'keys',s.keys));
 end $$;
 create function public.staff_push_finish_v1(delivery_id uuid,lease_token uuid,result text) returns void language plpgsql security definer set search_path='' as $$
 declare sub uuid;

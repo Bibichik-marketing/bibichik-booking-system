@@ -1,5 +1,9 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "Install the Staff App for secure push notifications.":{zh:"安装员工应用以接收安全推送通知。",ms:"Pasang Aplikasi Kakitangan untuk pemberitahuan tolak yang selamat."},
+ "Push notifications follow your device settings. Acknowledgement never confirms a booking.":{zh:"推送通知遵循设备设置。确认已阅不会确认预约。",ms:"Pemberitahuan tolak mengikut tetapan peranti. Pengakuan tidak mengesahkan tempahan."},
+ "Acknowledgement only stops notification escalation. It does not confirm or reject this reservation.":{zh:"确认已阅仅停止通知升级，不会确认或拒绝此预约。",ms:"Pengakuan hanya menghentikan eskalasi pemberitahuan. Ia tidak mengesahkan atau menolak tempahan ini."},
+ "Reservation unavailable or you do not have access.":{zh:"预约不可用或您无权访问。",ms:"Tempahan tidak tersedia atau anda tidak mempunyai akses."},
  "This reservation has been updated by another Staff member. Please review the latest details.":{zh:"此预约已被另一位员工更新，请查看最新详情后再操作。",ms:"Tempahan ini telah dikemas kini oleh kakitangan lain. Sila semak butiran terkini."},
  "Review latest details":{zh:"查看最新详情",ms:"Semak butiran terkini"},
  "New reservation needs attention":{zh:"新预约待处理",ms:"Tempahan baharu memerlukan perhatian"},

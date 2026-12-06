@@ -2,9 +2,11 @@
 
 Decision: **NO-GO for live push activation.** No Production SQL, connection, backup, settings change, scheduled delivery, push send or deployment was performed. No Aburii files or services were accessed. The reviewed application base is ce4963ca5a6a53b53eefdcc74d650bca999129a2; local preparation/security changes require a new release commit and separate deployment approval.
 
+This review is supplemented by the push-only revision in staff-pwa-release.md: foreground audio is removed, taps resolve a validated opaque reservation ID through the authenticated list, and still-Pending shared acknowledgements are retained beyond 24 hours. The revised push SQL is an unexecuted draft requiring new checksum review.
+
 ## Database review and evidence limits
 
-The push migration remains `supabase/migrations/202612060001_staff_push.sql`, SHA-256 `93da6c752c2f2b00e01b1a6b74489f2fd29a5037a96ab1fba0c98d95d5eb1a8d`. It creates four private tables, two private functions, nine public RPCs and one gated AFTER INSERT reservation trigger. It does not replace existing booking/status RPCs, Auth objects, reservation rows, schedules, quotas or booking switches. It starts disabled with no activation epoch.
+The push migration remains `supabase/migrations/202612060001_staff_push.sql`, SHA-256 `85d84b5e01b1fe94d7b42b93cc8f4395294f00f4a67853f34c24c2f9db4ac7bf`. It creates four private tables, two private functions, nine public RPCs and one gated AFTER INSERT reservation trigger. It does not replace existing booking/status RPCs, Auth objects, reservation rows, schedules, quotas or booking switches. It starts disabled with no activation epoch.
 
 Offline comparison used the saved `production-pre-large-party-20261127T032511Z/production-large-party-final-schema.dump`. Its dependency columns/types match: auth.users(id uuid PK), auth.sessions(id uuid PK,user_id uuid,not_after timestamptz), public.staff_members, public.reservations, booking_private.staff(text,boolean), reservation_archives and events audit columns. The snapshot contains no push objects/name collisions. Its reservation guest constraint still shows the earlier <=10 definition, so it is demonstrably not authoritative evidence of the later live large-party migration. Nothing in the push migration changes that constraint; a new owner-visible inventory is mandatory. No claim is made that the current Production migration is absent or that live staff mappings/settings were verified today.
 
@@ -69,7 +71,7 @@ Rollback application code only to a compatible tested release and keep push off.
 - Zod security upgrade approved and locally verified; no known npm advisories remain. This is no longer a release blocker.
 - Fresh live owner inventory and backup/recovery/migration rehearsal approval; saved schema is stale evidence.
 - Verified GoDaddy app settings/request budgets/egress and scheduler/monitoring selection, including burst latency acceptance.
-- Physical iPhone/iPad Home Screen and Android install/push/audio, real Auth refresh/logout and cross-device acknowledgement tests in an isolated environment.
+- Physical iPhone/iPad Home Screen and Android install/push/device notification behavior, real Auth refresh/logout and cross-device acknowledgement tests in an isolated environment.
 - Separate Production SQL, matching app release and push activation approvals. Nothing has been activated by this review.
 
 Sources reviewed: https://raw.githubusercontent.com/godaddy/nodejs-hosting-agent-skill/main/skills/godaddy-nodejs-hosting/contract.md ; https://developer.godaddy.com/en/docs/api-users/hosting/workflows/deploy-nodejs-app ; https://cron-job.org/en/faq/ ; https://zod.dev/v4/changelog .

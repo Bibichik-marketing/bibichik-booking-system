@@ -3,7 +3,7 @@ export type AlertState={pending:Record<string,number>;acknowledged:Record<string
 export const emptyAlerts=():AlertState=>({pending:{},acknowledged:{},lastSound:0});
 /** Persist only opaque IDs/times; never guest details, credentials or booking content. */
 export function reconcileAlerts(state:AlertState,rows:AlertBooking[],fresh:string[],now:number):AlertState{
- const eligible=new Set(rows.filter(r=>r.status==='Pending'&&r.source==='Online').map(r=>r.id));
+ const eligible=new Set(rows.filter(r=>r.status==='Pending'&&['Online','Phone'].includes(r.source??'')).map(r=>r.id));
  const acknowledged=Object.fromEntries(Object.entries(state.acknowledged).filter(([,at])=>now-at<86400000));
  const pending=Object.fromEntries(Object.entries(state.pending).filter(([id,at])=>eligible.has(id)&&now-at<86400000));
  for(const id of fresh)if(eligible.has(id)&&!acknowledged[id])pending[id]??=now;

@@ -19,12 +19,12 @@ export async function readJson(request: Request, maximum = 24000): Promise<unkno
 }
 const salt = randomBytes(32);
 const limits = new Map<string, {count:number; expires:number}>();
-export function allowSubmission(request: Request) {
+export function allowSubmission(request: Request, scope = "booking") {
   const now = Date.now();
   for (const [key,item] of limits) if(item.expires <= now) limits.delete(key);
   const header = setting("TRUSTED_CLIENT_IP_HEADER");
   const address = header ? request.headers.get(header)?.split(",")[0].trim() || "unknown" : "shared";
-  const key = createHmac("sha256",salt).update(address).digest("hex");
+  const key = createHmac("sha256",salt).update(`${scope}:${address}`).digest("hex");
   const entry = limits.get(key) || {count:0,expires:now+60000};
   if (!limits.has(key) && limits.size >= 1000) return false;
   entry.count++;

@@ -252,3 +252,5 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 
 /* The Pending Approval summary uses one existing card at every breakpoint. */
 .staff-stats.staff-stats-single{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+
+.staff-delete-button{padding:10px 14px;border:1px solid #9cbac7;border-radius:4px;background:#e2f0f5;color:#254955;min-height:44px;font:inherit;cursor:pointer}.reservation-table .staff-delete-button{margin-inline-start:12px}.staff-delete-button:disabled{opacity:.55;cursor:default}

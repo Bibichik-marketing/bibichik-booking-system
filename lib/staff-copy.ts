@@ -65,6 +65,7 @@ export const staffCopy:Record<string,{zh:string;ms:string}>={
  "Stay signed in": {zh:"保持登录",ms:"Kekal log masuk"},
  "Manage reservation": {zh:"管理预约",ms:"Urus tempahan"},
  "Private booking link": {zh:"私人预约链接",ms:"Pautan tempahan peribadi"},
+ "This archives the reservation and preserves its audit history. Active reservations are cancelled and remaining capacity is released.": {zh:"此操作将归档预约并保留审核记录。有效预约会取消，剩余占用名额会释放。",ms:"Tempahan diarkibkan dan sejarah audit dikekalkan. Tempahan aktif dibatalkan dan baki kapasiti dilepaskan."},
  "Delete": {zh:"删除",ms:"Padam"},
  "Delete reservation": {zh:"删除预约",ms:"Padam tempahan"},
  "This archives the reservation and preserves its audit history. Capacity commitments remain unchanged.": {zh:"此操作将归档预约并保留审核记录，原有容量承诺不变。",ms:"Tempahan diarkibkan dan sejarah audit dikekalkan. Komitmen kapasiti kekal tidak berubah."},

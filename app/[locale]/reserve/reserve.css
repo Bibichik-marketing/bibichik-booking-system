@@ -249,3 +249,6 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 }
 
 .staff-app-setup{margin:16px 0;padding:12px 16px;border:1px solid #dce5eb;border-radius:8px;background:#fff}.staff-app-setup summary{cursor:pointer;min-height:32px}.staff-app-setup p,.staff-app-setup small{font-size:12px;line-height:1.6}.staff-app-setup button{min-height:44px}.staff-app-setup .staff-toolbar{margin:10px 0}
+
+/* The Pending Approval summary uses one existing card at every breakpoint. */
+.staff-stats.staff-stats-single{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}

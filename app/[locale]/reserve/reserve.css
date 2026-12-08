@@ -553,3 +553,23 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 .staff-shell .calendar-booking .calendar-booking-guests{grid-column:2;grid-row:2;font-size:12px;font-weight:400;line-height:1.5;color:#607783;white-space:nowrap}
 .staff-shell .calendar-booking .calendar-booking-outlet{display:none}
 .staff-shell .calendar-booking .status,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{display:inline-flex;grid-column:3;grid-row:1 / 3;align-self:center;justify-self:end;font-size:10px;line-height:1.4;padding:5px 7px;white-space:nowrap}
+
+/* Tablet cards match phones, including touch tablets in landscape. */
+@media (min-width:601px) and (max-width:1024px),(min-width:601px) and (hover:none) and (pointer:coarse){
+ .staff-shell .reservation-table[data-booking-card=true]{overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+ .staff-shell .reservation-table[data-booking-card=true] table,.staff-shell .reservation-table[data-booking-card=true] tbody{display:block;width:100%;min-width:0;white-space:normal}
+ .staff-shell .reservation-table[data-booking-card=true] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .staff-shell .reservation-table[data-booking-card=true] tbody{padding:0;gap:0}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 12px;padding:12px 14px;border:0;border-top:1px solid #e8eef1;border-radius:0;align-items:center}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td{display:block;min-width:0;padding:0;border:0;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td::before{display:none;content:none}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table[data-booking-card=true] .guest-link{min-height:0;padding:0;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests{grid-column:1;grid-row:2;font-size:13px;font-weight:400;color:#607783;text-align:left}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date{grid-column:1;grid-row:3;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font-size:13px;font-weight:400;color:#607783;font-variant-numeric:tabular-nums}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date strong{font:inherit;color:inherit}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{grid-column:1;grid-row:4;font-size:13px;font-weight:400;color:#607783}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status{grid-column:2;grid-row:1 / 4;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0!important;padding-left:10px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 5}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{font-size:10px;padding:6px;gap:5px;white-space:nowrap;overflow-wrap:normal;max-width:none;line-height:1.4}
+}

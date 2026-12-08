@@ -535,3 +535,13 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .calendar-day-reservations h3{font-size:15px;font-weight:600}
  .calendar-period h2{font-size:16px;font-weight:600}
 }
+
+/* Calendar entries stay compact, with time, name and guests on one line. */
+@media(max-width:600px){
+ .staff-shell .calendar-booking{grid-template-columns:36px minmax(0,1fr) max-content max-content;grid-template-rows:auto;gap:8px;padding:12px 2px;align-items:center}
+ .calendar-booking time{grid-column:1;grid-row:1;font-size:12px;white-space:nowrap}
+ .calendar-booking .calendar-booking-name{grid-column:2;grid-row:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .calendar-booking .calendar-booking-guests{grid-column:3;grid-row:1;font-size:12px;white-space:nowrap}
+ .calendar-booking .calendar-booking-outlet{display:none}
+ .staff-shell .calendar-booking .status,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{display:inline-flex;grid-column:4;grid-row:1;align-self:center;justify-self:end;font-size:9px;padding:4px 6px}
+}

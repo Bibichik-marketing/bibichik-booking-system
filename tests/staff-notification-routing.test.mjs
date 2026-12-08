@@ -6,11 +6,11 @@ async function scenario({role='ss2',requested=ss2.id,signed=true},work){const ho
 test('a notification opens an authorized reservation for Admin or the matching outlet Staff and consumes its URL identifier',async()=>{for(const [role,row] of [['admin',sunway],['ss2',ss2],['sunway',sunway]])await scenario({role,requested:row.id},async({tree,calls,location})=>{assert.ok(nodes(tree).some(n=>n.type==='dialog'));assert.ok(nodes(tree).some(n=>n.type==='h2'&&n.props.children===row.customer_name));assert.equal(new URL(location.href).searchParams.has('reservation'),false);assert.ok(calls.every(([,options])=>!options?.method||options.method==='GET'),'opening never acknowledges or mutates');});});
 test('notification IDs never grant access across outlets, and logged-out users must authenticate first',async()=>{for(const [role,requested] of [['ss2',sunway.id],['sunway',ss2.id]])await scenario({role,requested},async({tree,location})=>{assert.ok(!nodes(tree).some(n=>n.type==='dialog'));assert.ok(nodes(tree).some(n=>n.props.children==='Reservation unavailable or you do not have access.'));assert.equal(new URL(location.href).searchParams.has('reservation'),false)});await scenario({signed:false},async({tree,calls,location})=>{assert.ok(!nodes(tree).some(n=>n.type==='dialog'));assert.ok(nodes(tree).some(n=>n.props.type==='password'));assert.equal(calls.length,1);assert.equal(new URL(location.href).searchParams.get('reservation'),ss2.id,'keep target for successful login');});});
 
-test('Overview shows booking facts without references or status columns and shows outlet only to Admin',async()=>{
+test('Overview shows booking facts without references, retains status and shows outlet only to Admin',async()=>{
  for(const role of ['admin','ss2','sunway'])await scenario({role,requested:''},({tree})=>{
   const table=nodes(tree).find(n=>n.type==='table');assert.ok(table);
   const all=nodes(table),headers=all.filter(n=>n.type==='th').map(n=>n.props.children);
-  assert.deepEqual(headers,role==='admin'?['Guest','Date & time','Outlet','Party']:['Guest','Date & time','Party']);
+  assert.deepEqual(headers,role==='admin'?['Guest','Date & time','Outlet','Party','Status']:['Guest','Date & time','Party','Status']);
   assert.ok(!all.some(n=>n.props.children===ss2.reference||n.props.children===sunway.reference));
   assert.ok(all.some(n=>n.props.className==='reservation-guest'));
   assert.ok(all.some(n=>n.props.className==='reservation-date'));

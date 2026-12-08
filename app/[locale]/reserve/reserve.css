@@ -447,3 +447,13 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 .staff-shell .reservation-table .guest-link::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
 .staff-shell .reservation-table tbody tr:focus-within{box-shadow:inset 0 0 0 2px #426b7e}
 @media(max-width:1024px){.staff-shell .reservation-table tbody td:nth-child(5){grid-column:2}}
+
+/* Named cells stay aligned when Overview omits reference/status and Staff omits outlet. */
+@media(max-width:1024px){
+ .staff-shell .reservation-table tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table tbody td.reservation-date{grid-column:1;grid-row:2}
+ .staff-shell .reservation-table tbody td.reservation-guests{grid-column:2;grid-row:2;text-align:right}
+ .staff-shell .reservation-table tbody td.reservation-outlet{grid-column:1 / -1;grid-row:3}
+ .staff-shell .reservation-table tbody td.reservation-status{grid-column:2;grid-row:1;text-align:right}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-guest{grid-column:1 / -1}
+}

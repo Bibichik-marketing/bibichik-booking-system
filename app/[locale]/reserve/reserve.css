@@ -440,3 +440,10 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .calendar-booking-guests,.calendar-booking-outlet{font-size:12px}
  .detail-panel h2{font-size:22px}
 }
+
+/* The existing native details button covers its reservation row, including whitespace. */
+.staff-shell .reservation-table tbody tr{position:relative;cursor:pointer}
+.staff-shell .reservation-table .guest-link{position:static}
+.staff-shell .reservation-table .guest-link::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.staff-shell .reservation-table tbody tr:focus-within{box-shadow:inset 0 0 0 2px #426b7e}
+@media(max-width:1024px){.staff-shell .reservation-table tbody td:nth-child(5){grid-column:2}}

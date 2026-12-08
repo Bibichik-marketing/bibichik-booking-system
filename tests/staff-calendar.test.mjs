@@ -35,6 +35,6 @@ test('month/week navigation, Today, outlet filtering and existing booking select
 });
 test('assigned-outlet Staff cannot see an outlet selector or another outlet booking; all Calendar copy is translated',async()=>{
  for(const language of ['en','zh','ms'])await calendarScenario({isAdmin:false,allowedOutlets:[ss2],language,t:k=>translateStaff(language,k)},({render})=>{
- const nodes=render();assert.ok(!nodes.some(n=>n.type==='select'));assert.equal(nodes.filter(n=>n.props.className==='calendar-booking').length,2);assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Month')));assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Booking counts exclude Cancelled and Rejected reservations.')));
+ const nodes=render();assert.ok(!nodes.some(n=>n.type==='select'));assert.ok(!nodes.some(n=>n.props.className==='calendar-booking-outlet'));assert.equal(nodes.filter(n=>n.props.className==='calendar-booking').length,2);assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Month')));assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Booking counts exclude Cancelled and Rejected reservations.')));
  });
 });

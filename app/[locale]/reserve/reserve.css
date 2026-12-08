@@ -341,3 +341,86 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  background-repeat:no-repeat;
 }
 @media(forced-colors:active){.staff-shell select{-webkit-appearance:auto;appearance:auto;background-image:none;padding-inline-end:12px}}
+
+/* Compact phone hierarchy: keep booking facts prominent and controls touchable. */
+@media(max-width:600px){
+ .staff-shell{font-size:13px}
+ .staff-sidebar,.staff-shell:has(>.demo-banner) .staff-sidebar{position:relative;inset:auto;padding:8px 12px 4px}
+ .staff-sidebar .brand-logo{width:100px;height:30px;margin:0}
+ .staff-sidebar nav{margin-top:6px;gap:2px;padding-bottom:2px}
+ .staff-sidebar nav button{font-size:11px;padding:8px;min-height:40px;gap:6px}
+ .staff-sidebar .sidebar-bottom{position:absolute;top:3px;right:8px;max-width:calc(100% - 120px);margin:0;gap:0;flex-wrap:nowrap}
+ .sidebar-bottom button,.sidebar-bottom a{font-size:9px;padding:4px 6px;gap:4px;min-height:40px;white-space:nowrap}.sidebar-bottom svg{width:14px;height:14px}
+ .staff-main{padding:0 12px 24px}
+ .staff-topbar{min-height:52px;padding-block:4px;grid-template-columns:minmax(0,1fr) minmax(0,146px) 28px;gap:6px}
+ .staff-topbar>span:first-child{font-size:10px}
+ .staff-avatar{width:28px;height:28px;font-size:12px}
+ .staff-language select{min-height:44px;padding-block:6px}
+ .staff-page-heading{padding:14px 0;gap:8px;align-items:center}
+ .staff-page-heading .eyebrow{font-size:9px;letter-spacing:.08em;margin:0}
+ .staff-page-heading h1{font-size:25px;line-height:1.2;margin:5px 0 0;letter-spacing:-.5px}
+ .staff-page-heading>div>p:last-child{display:none}
+ .staff-page-heading .dark-button{padding:8px;min-height:44px}
+ .staff-stats{gap:8px;margin:0 0 14px}
+ .staff-stats article{padding:10px 12px}
+ .staff-stats p{font-size:10px;margin:0 18px 5px 0;line-height:1.4}
+ .staff-stats strong{font-size:24px;line-height:1.2}
+ .staff-stats svg{width:14px;height:14px;right:10px;top:10px}
+ .staff-main .section-heading{padding:14px 12px;gap:8px}
+ .staff-main .section-heading h2{font-size:18px}
+ .staff-main .section-heading p{font-size:10px;margin-top:4px}
+ .staff-shell .staff-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 12px;gap:8px 10px}
+ .staff-shell .staff-filters label{font-size:10px;min-width:0}
+ .staff-shell .staff-filters input,.staff-shell .staff-filters select{margin-top:4px;padding-block:8px;min-height:44px}
+ .staff-shell .staff-filters>button{justify-self:start;align-self:end;font-size:11px;padding:8px;min-height:44px}
+ .staff-shell .reservation-table{overflow:visible}
+ .staff-shell .reservation-table table,.staff-shell .reservation-table tbody{display:block;white-space:normal}
+ .staff-shell .reservation-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .staff-shell .reservation-table tbody{padding:0;gap:0}
+ .staff-shell .reservation-table tbody td::before{display:none;content:none}
+ .staff-shell .reservation-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 12px;border:0;border-top:1px solid #e8eef1;border-radius:0;align-items:center}
+ .staff-shell .reservation-table tbody td{display:block;min-width:0;padding:0;border:0!important;font-size:12px}
+ .staff-shell .reservation-table tbody td:nth-child(1){grid-column:1;grid-row:1}
+ .staff-shell .reservation-table tbody td:nth-child(2){grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px;font-weight:600}
+ .staff-shell .reservation-table tbody td:nth-child(3){grid-column:1;grid-row:3;font-size:11px;color:#607e8c}
+ .staff-shell .reservation-table tbody td:nth-child(4){grid-column:2;grid-row:3;font-size:11px;text-align:right}
+ .staff-shell .reservation-table tbody td:nth-child(5){grid-column:2;grid-row:2;text-align:right}
+ .staff-shell .reservation-table tbody td:nth-child(6){grid-column:2;grid-row:1;text-align:right}
+ .staff-shell .reservation-table .guest-link{font-size:14px;min-height:32px;line-height:1.4;overflow-wrap:anywhere}
+ .staff-shell .reservation-table small{font-size:9px;overflow-wrap:anywhere;font-weight:400;margin:0;line-height:1.5}
+ .staff-shell .reservation-table tbody td:first-child small{font-size:8px}
+ .staff-shell .reservation-table .detail-button{font-size:11px;min-height:44px;padding:8px 0}
+ .staff-calendar{padding:10px}
+ .calendar-controls{grid-template-columns:minmax(96px,.8fr) minmax(0,1fr);gap:10px;align-items:end}
+ .calendar-view-toggle{gap:4px}
+ .calendar-view-toggle button{min-height:44px;font-size:12px;padding:8px 4px}
+ .calendar-controls label{font-size:10px}
+ .calendar-controls select{min-height:44px;padding-block:8px}
+ .calendar-period{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 6px;align-items:center}
+ .calendar-period h2{font-size:16px;line-height:1.4}
+ .calendar-period>div{grid-template-columns:44px minmax(44px,1fr) 44px;gap:2px}
+ .calendar-period button{min-height:44px;padding:8px 4px;font-size:12px}
+ .calendar-count-note{font-size:10px;line-height:1.5;margin:6px 0 10px}
+ .calendar-weekdays{font-size:10px;margin-bottom:5px}
+ .calendar-date{min-height:50px;gap:5px;padding:6px 2px}
+ .calendar-date-number{font-size:13px}
+ .calendar-date-count{font-size:10px}
+ .calendar-week{gap:5px}
+ .calendar-week .calendar-date{grid-template-columns:34px minmax(0,1fr) 28px;min-height:60px;padding:8px;column-gap:8px;row-gap:2px}
+ .calendar-week .calendar-date-weekday{font-size:10px}
+ .calendar-week .calendar-date-number{font-size:15px}
+ .calendar-week .calendar-date-count{font-size:13px}
+ .calendar-week .calendar-date-preview{font-size:11px;gap:4px}
+ .calendar-day-reservations{margin-top:14px}
+ .staff-main .calendar-day-reservations .section-heading{padding:12px 0 8px;gap:6px}
+ .calendar-day-reservations h3{font-size:15px;line-height:1.4;flex-basis:150px}
+ .calendar-day-reservations .section-heading>span{display:block;font-size:10px;padding:3px 7px}
+ .calendar-booking{grid-template-columns:48px minmax(0,1fr) auto;min-height:68px;gap:5px 8px;padding:10px 2px;font-size:13px!important}
+ .calendar-booking-name{grid-column:2 / 4;line-height:1.35}
+ .calendar-booking-guests,.calendar-booking-outlet{font-size:11px}
+ .calendar-booking .status{grid-column:3;grid-row:2;font-size:9px;padding:4px 7px;max-width:110px}
+ .calendar-empty{font-size:12px;padding:14px 0}
+ .detail-panel h2{font-size:25px;margin:18px 0 12px}
+ .detail-panel dl{margin-top:16px}
+ .detail-panel dl>div{padding:10px 0;font-size:12px}
+}

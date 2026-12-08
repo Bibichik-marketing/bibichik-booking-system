@@ -486,3 +486,19 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .staff-pagination button{font-size:12px;padding:8px}
  .staff-shell .reservation-table[data-overview=true] tbody td.reservation-status .status{font-size:10px;padding:6px;gap:5px}
 }
+
+/* Reservation cards: guest count under the name, with clear pointer/focus feedback. */
+.staff-shell .reservation-table tbody tr,.staff-shell .calendar-booking{transition:background-color .16s ease,box-shadow .16s ease}
+@media(hover:hover) and (pointer:fine){
+ .staff-shell .reservation-table tbody tr:hover,.staff-shell .calendar-booking:hover{background:#e2f0f5}
+}
+.staff-shell .reservation-table tbody tr:active,.staff-shell .reservation-table tbody tr:focus-within,.staff-shell .reservation-table tbody tr[data-selected=true],.staff-shell .calendar-booking:active,.staff-shell .calendar-booking:focus-visible{background:#d8e9f1}
+@media(max-width:1024px){
+ .staff-shell .reservation-table[data-overview=true] tbody tr{grid-template-columns:minmax(0,1fr) max-content;row-gap:4px}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-guests{grid-column:1;grid-row:2;font-size:12px;color:#607e8c}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-date{grid-column:1;grid-row:3}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-outlet{grid-column:1;grid-row:4}
+ .staff-shell .reservation-table[data-overview=true] tbody td.reservation-status{grid-column:2;grid-row:1 / 4}
+ .staff-shell .reservation-table[data-overview=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 5}
+}

@@ -1,5 +1,9 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "Reservation pages":{zh:"预约分页",ms:"Halaman tempahan"},
+ "Previous":{zh:"上一页",ms:"Sebelumnya"},
+ "Next":{zh:"下一页",ms:"Seterusnya"},
+ "Page":{zh:"页",ms:"Halaman"},
  "Booking counts exclude Cancelled and Rejected reservations.":{zh:"预约数量不包含已取消和已拒绝的预约。",ms:"Bilangan tempahan tidak termasuk tempahan Dibatalkan dan Ditolak."},
  "No reservations for this date.":{zh:"此日期暂无预约。",ms:"Tiada tempahan untuk tarikh ini."},
  "Reservations for selected date":{zh:"所选日期的预约",ms:"Tempahan untuk tarikh dipilih"},

@@ -424,3 +424,19 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .detail-panel dl{margin-top:16px}
  .detail-panel dl>div{padding:10px 0;font-size:12px}
 }
+
+/* Standard app typography on phones; preserve the compact layout. */
+@media(max-width:600px){
+ .staff-shell{font-size:14px}
+ .staff-page-heading h1{font-size:22px;line-height:1.3}
+ .staff-main .section-heading h2{font-size:17px}
+ .staff-stats strong{font-size:22px}
+ .staff-language select,.staff-filters select,.calendar-controls select{font-size:14px}
+ .staff-shell .staff-native-date{font-size:14px}
+ .calendar-period h2{font-size:16px}
+ .calendar-day-reservations h3{font-size:15px}
+ .calendar-view-toggle button,.calendar-period button{font-size:13px}
+ .calendar-booking,.reservation-table .guest-link{font-size:13px!important}
+ .calendar-booking-guests,.calendar-booking-outlet{font-size:12px}
+ .detail-panel h2{font-size:22px}
+}

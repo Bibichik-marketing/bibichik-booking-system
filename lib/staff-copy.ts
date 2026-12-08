@@ -1,5 +1,6 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "Profile menu":{zh:"个人菜单",ms:"Menu profil"},
  "Reservation pages":{zh:"预约分页",ms:"Halaman tempahan"},
  "Previous":{zh:"上一页",ms:"Sebelumnya"},
  "Next":{zh:"下一页",ms:"Seterusnya"},

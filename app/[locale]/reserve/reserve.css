@@ -573,3 +573,14 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .staff-shell .reservation-table[data-booking-card=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 5}
  .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{font-size:10px;padding:6px;gap:5px;white-space:nowrap;overflow-wrap:normal;max-width:none;line-height:1.4}
 }
+
+/* Account links live in the avatar dropdown across screen sizes. */
+.staff-profile{position:relative;flex-shrink:0;z-index:20}
+.staff-profile>summary{cursor:pointer;list-style:none;font:inherit;color:#426b7e}
+.staff-profile>summary::-webkit-details-marker{display:none}
+.staff-profile>summary:hover,.staff-profile[open]>summary{background:#d8e9f1}
+.staff-profile>summary:focus-visible{outline:2px solid #779ba9;outline-offset:3px}
+.staff-profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);min-width:180px;padding:6px;background:#fff;border:1px solid #dce6eb;border-radius:8px;box-shadow:0 8px 24px #234b5e18}
+.staff-profile-dropdown a,.staff-profile-dropdown button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:5px;background:none;color:#375866;font:inherit;font-size:13px;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.staff-profile-dropdown a:hover,.staff-profile-dropdown button:hover,.staff-profile-dropdown a:focus-visible,.staff-profile-dropdown button:focus-visible{background:#edf4f7}
+.staff-profile-dropdown button:disabled{opacity:.5;cursor:wait}

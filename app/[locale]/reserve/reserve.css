@@ -9,3 +9,621 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 .staff-shell input[type=radio],.staff-shell input[type=checkbox]{display:inline-block;width:auto;min-height:0;margin:0;flex:none}.reserve>header nav a{min-height:32px;display:inline-flex;align-items:center}.reserve-progress li{transition:color .2s}
 .staff-sidebar .brand-logo{margin:0 auto}.staff-shell{overflow-x:clip}.detail-overlay{border:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;margin:0;color:inherit}.detail-overlay::backdrop{background:transparent}
 .whatsapp-confirmation{margin:24px 0}.whatsapp-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;width:100%;padding:13px 14px;background:#187343;color:#fff;border:1px solid #187343;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;transition:background .15s}.whatsapp-button:hover{background:#125b35}.whatsapp-button:disabled{background:#edf1ee;color:#63756b;border-color:#d7e1da;cursor:not-allowed}.whatsapp-confirmation p{font-size:11px;line-height:1.65;color:#718890;margin-top:10px}
+
+.staff-language{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:14px;font-size:11px}.staff-language select{width:auto;max-width:155px;min-height:36px;margin:0;padding:7px 10px}.staff-shell[lang=zh]{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}@media(max-width:760px){.staff-language>span{display:none}.staff-language{margin-right:8px}.staff-language select{max-width:132px;font-size:11px}.staff-topbar>span:first-child{max-width:38%;line-height:1.4}}
+
+/* Responsive sizing only: retain the existing desktop design and components. */
+@media (max-width:1024px){
+ .staff-main,.staff-list,.manual-panel,.staff-page-heading>div,.section-heading>div{min-width:0}
+ .staff-language select{min-height:44px}
+ .staff-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .staff-stats article{min-width:0}
+ .staff-stats p,.staff-page-heading h1,.section-heading h2{overflow-wrap:anywhere}
+ .staff-filters{flex-wrap:wrap}
+ .staff-filters label{flex:1 1 150px;min-width:0}
+ .staff-shell input,.staff-shell select,.reserve input,.reserve select,.reserve textarea{min-width:0;max-width:100%}
+ .reserve fieldset,.reserve-grid>*,.reserve-outlets>*{min-width:0}
+ .reserve-grid,.reserve-outlets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reservation-table,.calendar-strip,.staff-sidebar nav{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+ .reservation-table{position:relative}
+ .reservation-table th,.reservation-table td{padding-inline:12px}
+ .guest-link,.detail-button{min-height:44px}
+ .detail-button{min-width:44px}
+ .staff-toolbar button,.whatsapp-button,.reserve-primary{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .detail-panel{min-width:0;max-height:100dvh;overscroll-behavior-y:contain}
+ .detail-panel dl>div{min-width:0}
+ .detail-panel dd{min-width:0;overflow-wrap:anywhere}
+ .reserve dl>div{min-width:0}
+ .reserve dd{min-width:0;text-align:right;overflow-wrap:anywhere}
+}
+@media (max-width:760px){
+ .staff-topbar{height:auto;min-height:60px;padding-block:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,156px) 32px;gap:8px}
+ .staff-topbar>span:first-child{max-width:none;min-width:0;overflow-wrap:anywhere}
+ .staff-language{min-width:0;max-width:100%;margin:0}
+ .staff-language select{width:100%;max-width:100%;min-height:44px;font-size:16px;padding:8px}
+ .staff-avatar{flex-shrink:0}
+ .staff-page-heading{gap:12px}
+ .staff-page-heading .dark-button{min-width:44px;flex-shrink:0}
+ .sidebar-bottom{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+ .sidebar-bottom>p{display:none}
+ .staff-sidebar nav{width:100%;padding-bottom:4px}
+ .staff-sidebar nav button{flex-shrink:0}
+ .staff-shell input,.staff-shell select,.reserve input:not([type=radio]):not([type=checkbox]),.reserve select,.reserve textarea{font-size:16px}
+ .staff-shell input[type=date],.staff-shell input[type=time],.staff-shell input[type=datetime-local],.reserve input[type=date]{width:100%;min-inline-size:0}
+ .staff-shell input::-webkit-date-and-time-value,.reserve input::-webkit-date-and-time-value{min-width:0;text-align:left}
+ .section-heading>button{min-width:44px;min-height:44px;flex-shrink:0}
+ .detail-overlay{height:100dvh}
+ .detail-panel{padding:16px;max-width:100%;height:100%}
+ .detail-panel h2{overflow-wrap:anywhere}
+ .detail-panel dt{min-width:0;flex:0 0 30%}
+ .staff-toolbar{align-items:stretch}
+ .staff-toolbar button{flex:1 1 180px;min-width:0}
+ .staff-list form>label{display:block;min-width:0;overflow-wrap:anywhere}
+ .staff-list button{max-width:100%;white-space:normal}
+ .whatsapp-button{min-height:48px}
+ .reserve{padding-inline:16px}
+ .reserve>.demo-banner{margin-inline:-16px}
+ .reserve-panel{padding:24px 18px}
+ .reserve-outlets label{gap:6px;padding:16px 8px}
+ .reserve-outlets input,.reserve-outlets svg,.reserve-consent input{flex-shrink:0}
+ .reserve-progress{gap:12px}
+ .reserve-progress li{min-width:0;flex:1}
+ .reserve-progress span{flex-shrink:0}
+ .reserve>header nav{flex-wrap:wrap;column-gap:10px;row-gap:4px}
+ .reserve>header nav a{min-width:40px;min-height:44px}
+ .reserve-back{min-height:44px}
+ .reserve-consent{padding-block:8px;min-height:44px}
+ .reserve dl dt{flex:0 1 40%;min-width:0;overflow-wrap:anywhere}
+ .reserve dl dd{flex:1 1 60%}
+}
+@media (max-width:430px){
+ .reserve-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .staff-filters label{flex-basis:100%}
+ .manual-panel>.reserve{padding:18px 12px}
+ .manual-panel .reserve-panel{padding:20px 14px}
+ .section-heading h2{font-size:21px}
+ .empty-state{padding:36px 18px}
+}
+
+/* Keep native mobile date controls inside their grid cell, including WebKit's value box. */
+@media (max-width:760px){
+ .reserve .reserve-grid input[type=date]{
+  -webkit-appearance:none;
+  appearance:none;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  inline-size:100%;
+  max-inline-size:100%;
+  min-inline-size:0;
+  min-height:48px;
+  padding:12px;
+  line-height:1.5;
+  text-align:left;
+ }
+ .reserve .reserve-grid input[type=date]::-webkit-date-and-time-value{
+  display:block;
+  min-width:0;
+  min-height:1.5em;
+  margin:0;
+  padding:0;
+  color:inherit;
+  text-align:left;
+ }
+ .reserve .reserve-grid input[type=date]::-webkit-datetime-edit,
+ .reserve .reserve-grid input[type=date]::-webkit-datetime-edit-fields-wrapper{
+  min-width:0;
+  padding:0;
+ }
+}
+
+/* Customer language disclosure: scoped to the header; booking layout remains unchanged. */
+.reserve>header.customer-language-header{z-index:21;overflow:visible}
+.customer-language{position:absolute;top:12px;right:0;z-index:20;text-align:left;font-size:13px;font-weight:400}
+.customer-language summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 12px;list-style:none;cursor:pointer;border:1px solid #d6e1e5;border-radius:999px;background:#fffefa;color:#254955;touch-action:manipulation}
+.customer-language summary::-webkit-details-marker{display:none}
+.customer-language-short{display:none}
+.customer-language-options{box-sizing:border-box;max-height:calc(100dvh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;position:absolute;right:0;top:100%;width:206px;max-width:calc(100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));margin:8px 0 0;padding:5px;list-style:none;border:1px solid #d6e1e5;border-radius:8px;background:#fffefa;box-shadow:0 8px 24px #25495512}
+.customer-language-options button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px;border:0;border-radius:5px;background:transparent;color:#254955;font:inherit;text-align:left;touch-action:manipulation}
+.customer-language-options button:hover,.customer-language-options button:focus-visible,.customer-language-options button[aria-current=true]{background:#edf5f8}
+.customer-language-check{display:flex;width:16px;flex-shrink:0}
+/* Reserve space only while expanded so options never cover booking/status titles. */
+.reserve>header.customer-language-header:has(.customer-language[open]){min-height:calc(308px + env(safe-area-inset-top,0px))}
+.reserve>header.customer-language-header:has(.customer-language[open])>h1{margin-top:240px}
+@media(max-width:760px){
+ .reserve>header.customer-language-header{padding-top:calc(54px + env(safe-area-inset-top,0px))}
+ .customer-language{top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);font-size:12px}
+ .customer-language-full{display:none}
+ .customer-language-short{display:inline}
+}
+
+/* Practical navigation and compact operations; retain the existing brand styling. */
+.staff-sidebar nav{min-width:0}
+.staff-sidebar nav button{min-width:0;overflow-wrap:anywhere}
+.staff-stay-signed{display:flex!important;align-items:center;gap:10px;min-height:44px}
+.staff-stay-signed input{flex-shrink:0}
+.staff-booking-tools,.staff-link-tools{min-width:0;margin-block:16px}
+.staff-booking-tools>summary,.staff-link-tools>summary{cursor:pointer;min-height:44px;padding:12px 0;color:inherit;font-size:13px}
+.staff-booking-tools>.staff-list{margin-top:8px!important}
+@media(max-width:1024px){
+ .staff-sidebar nav button{font-size:11px;line-height:1.5}
+ .calendar-strip{display:flex;overflow-x:auto}
+ .calendar-strip button{flex-shrink:0;min-width:54px;min-height:68px}
+ .staff-filters,.staff-toolbar,.staff-booking-tools,.staff-link-tools{min-width:0}
+}
+@media(max-width:760px){
+ .staff-sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:5px}
+ .staff-sidebar nav button{justify-content:center;flex-wrap:wrap;gap:5px;min-height:48px;padding:8px 5px;white-space:normal;text-align:center;font-size:11px}
+ .staff-sidebar nav button svg{flex-shrink:0}
+ .staff-sidebar nav button[aria-current=page]{border-radius:6px}
+ .staff-stay-signed input{width:auto!important;min-height:0!important;margin:0!important}
+}
+
+.reserve-outlets:has(>label:only-child){grid-template-columns:minmax(0,1fr)}
+
+/* Staff status confirmation: same booking palette, native focus trap and compact mobile layout. */
+.reservation-action-dialog{box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:auto;padding:26px;border:1px solid #d5e0e3;border-radius:12px;background:#fffefa;color:#254955;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.reservation-action-dialog::backdrop{background:#25495566}
+.reservation-action-dialog h2{margin:0 0 14px;font-size:26px;line-height:1.25}
+.reservation-action-dialog>p{font-size:13px;line-height:1.7}
+.reservation-action-dialog dl{margin:18px 0}
+.reservation-action-dialog dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;padding:10px 0;border-bottom:1px solid #e4e9eb;font-size:13px}
+.reservation-action-dialog dd{min-width:0;margin:0;text-align:right;overflow-wrap:anywhere}
+.reservation-action-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.reservation-action-buttons button{flex:1 1 140px;min-width:0;min-height:48px;padding:12px;border:1px solid #9cbac7;border-radius:6px;background:#edf5f8;color:#254955;font:inherit;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.reservation-action-buttons button:last-child{background:#284f60;color:white;border-color:#284f60}
+.reservation-action-buttons button:disabled{opacity:.5;cursor:wait}
+.reservation-action-buttons button:focus-visible{outline:2px solid #719bb0;outline-offset:3px}
+@media(max-width:430px){.reservation-action-dialog{padding:22px 18px}.reservation-action-buttons{flex-direction:column}.reservation-action-buttons button{flex-basis:auto;width:100%}}
+
+.rejection-reason-field{display:block;font-size:13px;margin:18px 0}
+.rejection-reason-field textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:110px;resize:vertical;margin:8px 0;padding:12px;border:1px solid #cbdbe2;border-radius:6px;color:inherit;background:#fffefa;font:inherit;font-size:16px}
+.rejection-reason-field small,.rejection-history small{font-size:11px;line-height:1.6;color:#627782}
+.rejection-history{min-width:0;margin:20px 0;font-size:13px}
+.rejection-history article{padding:12px 0;border-bottom:1px solid #dce4e6}
+.rejection-reason-text{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.incoming-booking-alert{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px;margin:16px 0;background:#e5f1f8;border:2px solid #90b9d0;border-radius:12px}.incoming-booking-alert>div{flex:1 1 240px;min-width:0}.incoming-booking-alert strong{font-size:18px}.incoming-booking-alert p{margin:6px 0 0;line-height:1.5}.incoming-booking-alert button{min-height:44px;padding:10px 16px;border:1px solid #90b9d0;border-radius:8px;background:#fff;color:inherit;font:inherit}
+
+/* Staff native date controls: constrain WebKit intrinsic sizing on phones AND tablets. */
+@media (max-width:1024px){
+ .staff-shell .staff-filters,.staff-shell .staff-list form,.staff-shell .staff-list form>label,.staff-shell .manual-panel .reserve-grid>label{min-inline-size:0;max-inline-size:100%}
+ .staff-shell .staff-list form>label{display:block}
+ .staff-shell input:is([type=date],[type=time],[type=datetime-local]){box-sizing:border-box;display:block;width:100%;inline-size:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;min-height:44px;font-size:16px;text-align:start;appearance:auto;-webkit-appearance:auto}
+ .staff-shell input:is([type=date],[type=time],[type=datetime-local])::-webkit-date-and-time-value{min-inline-size:0;min-height:1.5em;text-align:left}
+ .staff-shell input:is([type=date],[type=time],[type=datetime-local])::-webkit-datetime-edit{min-inline-size:0;padding:0}
+ .staff-shell input:is([type=date],[type=time],[type=datetime-local])::-webkit-calendar-picker-indicator{flex-shrink:0;opacity:1;cursor:pointer}
+ .staff-shell .staff-list:has(>form input:is([type=date],[type=datetime-local])){overflow:visible}
+}
+@media (max-width:600px){
+ .staff-shell .staff-filters{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+ .staff-shell .staff-filters>label{min-width:0;width:100%}
+ .staff-shell .staff-filters>button{justify-self:start}
+}
+
+/* Customer-only native date sizing: include tablet Safari, without changing Staff controls. */
+.reserve-customer .reserve-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reserve-customer .reserve-grid>label{min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%}
+.reserve-customer .reserve-grid :is(input,select){box-sizing:border-box;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;width:100%}
+.reserve-customer .reserve-grid input[type=date]{-webkit-appearance:auto;appearance:auto;inline-size:100%;min-height:48px;line-height:1.5;text-align:start}
+.reserve-customer .reserve-grid input[type=date]::-webkit-date-and-time-value{display:block;min-width:0;min-inline-size:0;min-height:1.5em;margin:0;padding:0;color:inherit;-webkit-text-fill-color:currentColor;text-align:left}
+.reserve-customer .reserve-grid input[type=date]::-webkit-datetime-edit,.reserve-customer .reserve-grid input[type=date]::-webkit-datetime-edit-fields-wrapper{min-width:0;padding:0}
+.reserve-customer .reserve-grid input[type=date]::-webkit-calendar-picker-indicator{flex-shrink:0;opacity:1;cursor:pointer}
+.customer-date-hint{display:block;font-size:12px;font-weight:400;margin-top:6px}
+@media(max-width:1024px){.reserve-customer .reserve-grid :is(input,select){font-size:16px}}
+@media(hover:none) and (pointer:coarse){.reserve-customer .reserve-grid :is(input,select){font-size:16px}}
+@media(max-width:600px){.reserve-customer .reserve-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Visible date text is independent of iOS native editor painting; the native input owns every tap. */
+.reserve-customer .customer-date-control{position:relative;display:block;box-sizing:border-box;width:100%;inline-size:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;min-height:48px;margin-top:8px;padding:12px;border:1px solid #cbdbe2;border-radius:4px;background:white;color:var(--ink);overflow:hidden;font:inherit}
+.customer-date-display{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:22px;pointer-events:none}
+.customer-date-display>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.customer-date-display svg{flex-shrink:0}
+.reserve.reserve-customer .customer-date-control>input[type=date]{position:absolute;inset:0;z-index:1;display:block;box-sizing:border-box;width:100%;height:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.reserve-customer .customer-date-control:focus-within{outline:3px solid #35758b;outline-offset:4px}
+
+@media(max-width:1024px){.reserve-customer .customer-date-control{font-size:16px}}
+@media(hover:none) and (pointer:coarse){.reserve-customer .customer-date-control{font-size:16px}}
+
+/* Staff native picker: visible value independent of WebKit internal editor painting. */
+.staff-shell .staff-native-date{position:relative;display:block;box-sizing:border-box;min-width:0;min-inline-size:0;width:100%;max-width:100%;margin-top:7px;padding:11px 12px;border:1px solid #dce5eb;border-radius:5px;background:white;color:#375866;min-height:44px;font:inherit;font-size:12px}
+.staff-native-date-display{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;pointer-events:none}
+.staff-native-date-display>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.staff-native-date-display svg{flex-shrink:0}
+.staff-shell .staff-native-date>input:is([type=date],[type=time],[type=datetime-local]){position:absolute;inset:0;z-index:1;box-sizing:border-box;width:100%;height:100%;min-width:0;min-inline-size:0;max-width:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.staff-shell .staff-native-date:focus-within{outline:3px solid #35758b;outline-offset:4px}
+@media(max-width:1024px){
+ .staff-shell .staff-native-date{font-size:16px}
+ .staff-shell .reservation-table{overflow:visible}
+ .staff-shell .reservation-table table{display:block;width:100%;min-width:0}
+ .staff-shell .reservation-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .staff-shell .reservation-table tbody{display:grid;gap:12px;padding:0 16px 16px;min-width:0}
+ .staff-shell .reservation-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;border:1px solid #e0e8ed;border-radius:8px;background:white;min-width:0}
+ .staff-shell .reservation-table tbody td{display:block;min-width:0;padding:0;border:0;white-space:normal;overflow-wrap:anywhere}
+ .staff-shell .reservation-table tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:10px;color:#748b97}
+ .staff-shell .reservation-table tbody td:first-child,.staff-shell .reservation-table tbody td:last-child{grid-column:1/-1}
+ .staff-shell .reservation-table tbody td:first-child::before,.staff-shell .reservation-table tbody td:last-child::before{display:none}
+ .staff-shell .reservation-table .guest-link{text-align:left;max-width:100%;white-space:normal}
+ .staff-shell .reservation-table .detail-button{width:100%;min-height:44px;text-align:right}
+}
+
+.staff-app-setup{margin:16px 0;padding:12px 16px;border:1px solid #dce5eb;border-radius:8px;background:#fff}.staff-app-setup summary{cursor:pointer;min-height:32px}.staff-app-setup p,.staff-app-setup small{font-size:12px;line-height:1.6}.staff-app-setup button{min-height:44px}.staff-app-setup .staff-toolbar{margin:10px 0}
+
+/* The Pending Approval summary uses one existing card at every breakpoint. */
+.staff-stats.staff-stats-single{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+
+.staff-delete-button{padding:10px 14px;border:1px solid #9cbac7;border-radius:4px;background:#e2f0f5;color:#254955;min-height:44px;font:inherit;cursor:pointer}.staff-delete-button:disabled{opacity:.55;cursor:default}
+
+.staff-calendar{background:#fff;border:1px solid #e0e8ed;border-radius:10px;padding:24px;min-width:0}
+.calendar-controls,.calendar-period{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.staff-calendar button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.calendar-view-toggle,.calendar-period>div{display:flex;gap:8px}
+.calendar-view-toggle button,.calendar-period button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:10px 14px;border:1px solid #dce5eb;border-radius:5px;background:white}
+.calendar-view-toggle [aria-pressed=true]{background:#d8e9f1;border-color:#9cbac7}
+.calendar-controls label{font-size:12px;color:#607e8c;min-width:160px}
+.calendar-controls select{margin-top:4px}
+.calendar-assigned-outlet{display:block;padding:10px 0}
+.calendar-period{margin:22px 0 12px}
+.calendar-period h2{font-size:24px;margin:0;min-width:0;overflow-wrap:anywhere}
+.calendar-count-note{font-size:12px;color:#607e8c;margin:12px 0 20px;line-height:1.6}
+.calendar-grid-scroll{padding:3px;margin:-3px;min-width:0}
+.calendar-weekdays,.calendar-date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekdays{margin-bottom:6px;text-align:center;font-size:12px;color:#607e8c}
+.calendar-date{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;min-height:90px;padding:12px 10px;border:1px solid #e0e8ed;border-radius:6px;background:#fff;text-align:left}
+.calendar-date:hover{background:#f1f7f9}
+.calendar-date[aria-pressed=true]{background:#e2f0f5;border-color:#426b7e;box-shadow:inset 0 0 0 1px #426b7e}
+.calendar-date[aria-current=date] .calendar-date-number{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.calendar-outside{color:#8398a3!important;background:#f7f9fa}
+.calendar-date-weekday{display:none}
+.calendar-date-count{font-size:12px}
+.calendar-date-count>span{font-size:10px}
+.calendar-date-preview{display:grid;gap:6px;font-size:10px;width:100%;overflow:hidden}
+.calendar-date-preview>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-day-reservations{border-top:1px solid #e0e8ed;margin-top:24px;min-width:0}
+.calendar-day-reservations .section-heading{padding:22px 0}
+.calendar-day-reservations h3{font-size:20px;margin:0;min-width:0;overflow-wrap:anywhere}
+.calendar-day-reservations ul{list-style:none;margin:0;padding:0}
+.calendar-booking{display:grid;grid-template-columns:60px minmax(90px,1fr) 80px 90px 110px;align-items:center;gap:12px;width:100%;padding:16px 8px;background:none;border:0;border-top:1px solid #edf1f3;text-align:left;min-height:56px;font-size:12px!important}
+.calendar-booking:hover{background:#f1f7f9}
+.calendar-booking-name{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.calendar-booking .status{justify-self:start}
+.calendar-empty{padding:22px 0;color:#607e8c}
+.staff-calendar button:focus-visible{outline:3px solid #426b7e;outline-offset:2px}
+@media(max-width:1000px){
+ .calendar-date-count>span{display:none}
+ .calendar-booking{grid-template-columns:55px minmax(80px,1fr) 70px}
+ .calendar-booking .status{grid-column:2 / 4}
+ .calendar-date-preview>span>span{display:none}
+}
+@media(max-width:600px){
+ .staff-calendar{padding:12px}
+ .calendar-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .calendar-view-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+ .calendar-view-toggle button{min-height:48px;font-size:14px}
+ .calendar-controls label{width:100%;min-width:0;font-size:13px}
+ .calendar-controls select{font-size:16px;min-height:48px}
+ .calendar-period{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+ .calendar-period h2{font-size:21px;line-height:1.4}
+ .calendar-period>div{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+ .calendar-period button{min-height:48px;padding:10px;font-size:14px}
+ .calendar-weekdays,.calendar-date-grid{gap:3px}
+ .calendar-weekdays{font-size:10px;margin-bottom:8px}
+ .calendar-date{min-height:72px;padding:10px 2px;align-items:center;justify-content:space-between;gap:12px}
+ .calendar-date-number{font-size:14px;line-height:1.2}
+ .calendar-date-count{font-size:12px;line-height:1.2}
+ .calendar-grid-scroll:has(.calendar-week) .calendar-weekdays{display:none}
+ .calendar-week{grid-template-columns:minmax(0,1fr);gap:8px}
+ .calendar-week .calendar-date{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-items:center;justify-content:initial;min-height:80px;padding:12px;text-align:left}
+ .calendar-week .calendar-date-weekday{display:block;grid-column:1;grid-row:1;font-size:12px;color:#607e8c}
+ .calendar-week .calendar-date-number{grid-column:1;grid-row:2;font-size:18px}
+ .calendar-week .calendar-date-count{grid-column:3;grid-row:1 / 3;text-align:center;font-size:16px}
+ .calendar-week .calendar-date-preview{grid-column:2;grid-row:1 / 3;font-size:12px;gap:8px}
+ .calendar-week .calendar-date-preview>span>span{display:inline}
+ .calendar-day-reservations .section-heading{align-items:flex-start;flex-wrap:wrap;padding:20px 0 14px;gap:10px}
+ .calendar-day-reservations h3{font-size:18px;line-height:1.5;flex:1 1 180px}
+ .calendar-booking{grid-template-columns:64px minmax(0,1fr);gap:10px 12px;padding:16px 4px;font-size:14px!important;min-height:100px}
+ .calendar-booking time{grid-column:1;grid-row:1;font-weight:600;font-variant-numeric:tabular-nums}
+ .calendar-booking-name{grid-column:2;grid-row:1;line-height:1.5}
+ .calendar-booking-guests{grid-column:1;grid-row:2;font-size:12px}
+ .calendar-booking-outlet{grid-column:2;grid-row:2;font-size:12px;overflow-wrap:anywhere}
+ .calendar-booking .status{grid-column:2;grid-row:3;max-width:100%;white-space:normal;line-height:1.4}
+}
+
+/* Keep the native select interaction, with a consistent inset chevron in Staff. */
+.staff-shell select{
+ -webkit-appearance:none;
+ appearance:none;
+ padding-inline-end:42px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23375866' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-position:right 14px center;
+ background-size:16px 16px;
+ background-repeat:no-repeat;
+}
+@media(forced-colors:active){.staff-shell select{-webkit-appearance:auto;appearance:auto;background-image:none;padding-inline-end:12px}}
+
+/* Compact phone hierarchy: keep booking facts prominent and controls touchable. */
+@media(max-width:600px){
+ .staff-shell{font-size:13px}
+ .staff-sidebar,.staff-shell:has(>.demo-banner) .staff-sidebar{position:relative;inset:auto;padding:8px 12px 4px}
+ .staff-sidebar .brand-logo{width:100px;height:30px;margin:0}
+ .staff-sidebar nav{margin-top:6px;gap:2px;padding-bottom:2px}
+ .staff-sidebar nav button{font-size:11px;padding:8px;min-height:40px;gap:6px}
+ .staff-sidebar .sidebar-bottom{position:absolute;top:3px;right:8px;max-width:calc(100% - 120px);margin:0;gap:0;flex-wrap:nowrap}
+ .sidebar-bottom button,.sidebar-bottom a{font-size:9px;padding:4px 6px;gap:4px;min-height:40px;white-space:nowrap}.sidebar-bottom svg{width:14px;height:14px}
+ .staff-main{padding:0 12px 24px}
+ .staff-topbar{min-height:52px;padding-block:4px;grid-template-columns:minmax(0,1fr) minmax(0,146px) 28px;gap:6px}
+ .staff-topbar>span:first-child{font-size:10px}
+ .staff-avatar{width:28px;height:28px;font-size:12px}
+ .staff-language select{min-height:44px;padding-block:6px}
+ .staff-page-heading{padding:14px 0;gap:8px;align-items:center}
+ .staff-page-heading .eyebrow{font-size:9px;letter-spacing:.08em;margin:0}
+ .staff-page-heading h1{font-size:25px;line-height:1.2;margin:5px 0 0;letter-spacing:-.5px}
+ .staff-page-heading>div>p:last-child{display:none}
+ .staff-page-heading .dark-button{padding:8px;min-height:44px}
+ .staff-stats{gap:8px;margin:0 0 14px}
+ .staff-stats article{padding:10px 12px}
+ .staff-stats p{font-size:10px;margin:0 18px 5px 0;line-height:1.4}
+ .staff-stats strong{font-size:24px;line-height:1.2}
+ .staff-stats svg{width:14px;height:14px;right:10px;top:10px}
+ .staff-main .section-heading{padding:14px 12px;gap:8px}
+ .staff-main .section-heading h2{font-size:18px}
+ .staff-main .section-heading p{font-size:10px;margin-top:4px}
+ .staff-shell .staff-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 12px;gap:8px 10px}
+ .staff-shell .staff-filters label{font-size:10px;min-width:0}
+ .staff-shell .staff-filters input,.staff-shell .staff-filters select{margin-top:4px;padding-block:8px;min-height:44px}
+ .staff-shell .staff-filters>button{justify-self:start;align-self:end;font-size:11px;padding:8px;min-height:44px}
+ .staff-shell .reservation-table{overflow:visible}
+ .staff-shell .reservation-table table,.staff-shell .reservation-table tbody{display:block;white-space:normal}
+ .staff-shell .reservation-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .staff-shell .reservation-table tbody{padding:0;gap:0}
+ .staff-shell .reservation-table tbody td::before{display:none;content:none}
+ .staff-shell .reservation-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 12px;border:0;border-top:1px solid #e8eef1;border-radius:0;align-items:center}
+ .staff-shell .reservation-table tbody td{display:block;min-width:0;padding:0;border:0!important;font-size:12px}
+ .staff-shell .reservation-table tbody td:nth-child(1){grid-column:1;grid-row:1}
+ .staff-shell .reservation-table tbody td:nth-child(2){grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px;font-weight:600}
+ .staff-shell .reservation-table tbody td:nth-child(3){grid-column:1;grid-row:3;font-size:11px;color:#607e8c}
+ .staff-shell .reservation-table tbody td:nth-child(4){grid-column:2;grid-row:3;font-size:11px;text-align:right}
+ .staff-shell .reservation-table tbody td:nth-child(5){grid-column:2;grid-row:2;text-align:right}
+ .staff-shell .reservation-table tbody td:nth-child(6){grid-column:2;grid-row:1;text-align:right}
+ .staff-shell .reservation-table .guest-link{font-size:14px;min-height:32px;line-height:1.4;overflow-wrap:anywhere}
+ .staff-shell .reservation-table small{font-size:9px;overflow-wrap:anywhere;font-weight:400;margin:0;line-height:1.5}
+ .staff-shell .reservation-table tbody td:first-child small{font-size:8px}
+ .staff-shell .reservation-table .detail-button{font-size:11px;min-height:44px;padding:8px 0}
+ .staff-calendar{padding:10px}
+ .calendar-controls{grid-template-columns:minmax(96px,.8fr) minmax(0,1fr);gap:10px;align-items:end}
+ .calendar-view-toggle{gap:4px}
+ .calendar-view-toggle button{min-height:44px;font-size:12px;padding:8px 4px}
+ .calendar-controls label{font-size:10px}
+ .calendar-controls select{min-height:44px;padding-block:8px}
+ .calendar-period{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 6px;align-items:center}
+ .calendar-period h2{font-size:16px;line-height:1.4}
+ .calendar-period>div{grid-template-columns:44px minmax(44px,1fr) 44px;gap:2px}
+ .calendar-period button{min-height:44px;padding:8px 4px;font-size:12px}
+ .calendar-count-note{font-size:10px;line-height:1.5;margin:6px 0 10px}
+ .calendar-weekdays{font-size:10px;margin-bottom:5px}
+ .calendar-date{min-height:50px;gap:5px;padding:6px 2px}
+ .calendar-date-number{font-size:13px}
+ .calendar-date-count{font-size:10px}
+ .calendar-week{gap:5px}
+ .calendar-week .calendar-date{grid-template-columns:34px minmax(0,1fr) 28px;min-height:60px;padding:8px;column-gap:8px;row-gap:2px}
+ .calendar-week .calendar-date-weekday{font-size:10px}
+ .calendar-week .calendar-date-number{font-size:15px}
+ .calendar-week .calendar-date-count{font-size:13px}
+ .calendar-week .calendar-date-preview{font-size:11px;gap:4px}
+ .calendar-day-reservations{margin-top:14px}
+ .staff-main .calendar-day-reservations .section-heading{padding:12px 0 8px;gap:6px}
+ .calendar-day-reservations h3{font-size:15px;line-height:1.4;flex-basis:150px}
+ .calendar-day-reservations .section-heading>span{display:block;font-size:10px;padding:3px 7px}
+ .calendar-booking{grid-template-columns:48px minmax(0,1fr) auto;min-height:68px;gap:5px 8px;padding:10px 2px;font-size:13px!important}
+ .calendar-booking-name{grid-column:2 / 4;line-height:1.35}
+ .calendar-booking-guests,.calendar-booking-outlet{font-size:11px}
+ .calendar-booking .status{grid-column:3;grid-row:2;font-size:9px;padding:4px 7px;max-width:110px}
+ .calendar-empty{font-size:12px;padding:14px 0}
+ .detail-panel h2{font-size:25px;margin:18px 0 12px}
+ .detail-panel dl{margin-top:16px}
+ .detail-panel dl>div{padding:10px 0;font-size:12px}
+}
+
+/* Standard app typography on phones; preserve the compact layout. */
+@media(max-width:600px){
+ .staff-shell{font-size:14px}
+ .staff-page-heading h1{font-size:22px;line-height:1.3}
+ .staff-main .section-heading h2{font-size:17px}
+ .staff-stats strong{font-size:22px}
+ .staff-language select,.staff-filters select,.calendar-controls select{font-size:14px}
+ .staff-shell .staff-native-date{font-size:14px}
+ .calendar-period h2{font-size:16px}
+ .calendar-day-reservations h3{font-size:15px}
+ .calendar-view-toggle button,.calendar-period button{font-size:13px}
+ .calendar-booking,.reservation-table .guest-link{font-size:13px!important}
+ .calendar-booking-guests,.calendar-booking-outlet{font-size:12px}
+ .detail-panel h2{font-size:22px}
+}
+
+/* The existing native details button covers its reservation row, including whitespace. */
+.staff-shell .reservation-table tbody tr{position:relative;cursor:pointer}
+.staff-shell .reservation-table .guest-link{position:static}
+.staff-shell .reservation-table .guest-link::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.staff-shell .reservation-table tbody tr:focus-within{box-shadow:inset 0 0 0 2px #426b7e}
+@media(max-width:1024px){.staff-shell .reservation-table tbody td:nth-child(5){grid-column:2}}
+
+/* Named cells stay aligned when Overview omits reference/status and Staff omits outlet. */
+@media(max-width:1024px){
+ .staff-shell .reservation-table tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table tbody td.reservation-date{grid-column:1;grid-row:2}
+ .staff-shell .reservation-table tbody td.reservation-guests{grid-column:2;grid-row:2;text-align:right}
+ .staff-shell .reservation-table tbody td.reservation-outlet{grid-column:1 / -1;grid-row:3}
+ .staff-shell .reservation-table tbody td.reservation-status{grid-column:2;grid-row:1;text-align:right}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guest{grid-column:1 / -1}
+}
+
+/* Overview: two lines of booking facts on the left, a balanced status on the right. */
+@media(max-width:1024px){
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr{grid-template-columns:minmax(0,1fr) auto minmax(78px,.42fr);gap:6px 10px;align-items:center}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guest{grid-column:1;grid-row:1;align-self:center}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests{grid-column:2;grid-row:1;text-align:left;align-self:center;white-space:nowrap}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date{grid-column:1 / 3;grid-row:2;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-weight:400}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date strong{font-size:13px;font-weight:600}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status{grid-column:3;grid-row:1 / 3;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;border-left:0!important;padding-left:10px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status::before{display:none}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{justify-content:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:11px;padding:6px 9px;line-height:1.4}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status::before{flex-shrink:0}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{grid-column:1 / 3;grid-row:3}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 4}
+}
+
+.staff-pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1px solid #e8eef1;font-size:12px;color:#607e8c}
+.staff-pagination>div{display:flex;align-items:center;gap:10px}
+.staff-pagination button{min-height:44px;padding:8px 12px;border:1px solid #dce5eb;border-radius:5px;background:white;color:#294957;font:inherit;cursor:pointer}
+.staff-pagination button:disabled{opacity:.4;cursor:default}
+.staff-pagination>div>span{white-space:nowrap}
+.staff-shell .reservation-table tbody td.reservation-status .status,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status,.staff-shell .calendar-booking .status{white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:none}
+@media(max-width:1024px){.staff-shell .reservation-table[data-booking-card=true] tbody tr{grid-template-columns:minmax(0,1fr) auto max-content}}
+@media(max-width:600px){
+ .staff-pagination{padding:10px 12px;font-size:11px}
+ .staff-pagination>div{gap:6px}
+ .staff-pagination button{font-size:12px;padding:8px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{font-size:10px;padding:6px;gap:5px}
+}
+
+/* Reservation cards: guest count under the name, with clear pointer/focus feedback. */
+.staff-shell .reservation-table tbody tr,.staff-shell .calendar-booking{transition:background-color .16s ease,box-shadow .16s ease}
+@media(hover:hover) and (pointer:fine){
+ .staff-shell .reservation-table tbody tr:hover,.staff-shell .calendar-booking:hover{background:#e2f0f5}
+}
+.staff-shell .reservation-table tbody tr:active,.staff-shell .reservation-table tbody tr:focus-within,.staff-shell .reservation-table tbody tr[data-selected=true],.staff-shell .calendar-booking:active,.staff-shell .calendar-booking:focus-visible{background:#d8e9f1}
+@media(max-width:1024px){
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr{grid-template-columns:minmax(0,1fr) max-content;row-gap:4px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests{grid-column:1;grid-row:2;font-size:12px;color:#607e8c}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date{grid-column:1;grid-row:3}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{grid-column:1;grid-row:4}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status{grid-column:2;grid-row:1 / 4}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 5}
+}
+
+.calendar-booking-date{display:none}
+/* Phone navigation uses the same icon-over-label rhythm for every item. */
+@media(max-width:760px){
+ .staff-sidebar nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .staff-sidebar nav:has(>button:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .staff-sidebar nav button{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;min-height:60px;padding:7px 4px;font-size:10px;font-weight:500;line-height:1.3;text-align:center}
+ .staff-sidebar nav button svg{width:18px;height:18px;flex-shrink:0}
+}
+/* One restrained sans-serif family and consistent four-line reservation cards. */
+@media(max-width:600px){
+ .staff-shell,.staff-shell[lang=zh]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+ .staff-shell h1,.staff-shell h2,.staff-shell h3{font-family:inherit;font-weight:600;letter-spacing:-.02em}
+ .staff-shell button,.staff-shell input,.staff-shell select,.staff-shell textarea{font-family:inherit;letter-spacing:normal}
+ .staff-page-heading h1{font-size:22px;font-weight:600}
+ .staff-main .section-heading h2{font-size:17px}
+ .staff-shell .staff-stats strong{font-weight:500;font-variant-numeric:tabular-nums}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr{padding:12px 14px;row-gap:2px;column-gap:12px}
+ .staff-shell .reservation-table[data-booking-card=true] .guest-link{min-height:0;padding:0;font-size:14px!important;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{font-size:13px;line-height:1.5;font-weight:400;color:#607783}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date{gap:0 6px;font-variant-numeric:tabular-nums}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date strong{font:inherit;color:inherit}
+ .staff-shell .calendar-booking{grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto;gap:2px 12px;padding:12px 4px;min-height:0;font-size:13px!important;line-height:1.5}
+ .calendar-booking .calendar-booking-name{grid-column:1;grid-row:1;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+ .calendar-booking .calendar-booking-guests{grid-column:1;grid-row:2;font-size:13px;line-height:1.5;font-weight:400;color:#607783}
+ .calendar-booking time{grid-column:1;grid-row:3;font-size:13px;line-height:1.5;font-weight:400;font-variant-numeric:tabular-nums;color:#607783}
+ .calendar-booking-date{display:inline}
+ .calendar-booking .calendar-booking-outlet{grid-column:1;grid-row:4;font-size:13px;line-height:1.5;font-weight:400;color:#607783}
+ .staff-shell .calendar-booking .status{grid-column:2;grid-row:1 / 4;align-self:center;justify-self:center;font-size:10px;line-height:1.4;padding:6px;gap:5px}
+ .staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{grid-row:1 / 5}
+ .calendar-day-reservations h3{font-size:15px;font-weight:600}
+ .calendar-period h2{font-size:16px;font-weight:600}
+}
+
+/* Calendar entries stay compact, with time, name and guests on one line. */
+@media(max-width:600px){
+ .staff-shell .calendar-booking{grid-template-columns:36px minmax(0,1fr) max-content max-content;grid-template-rows:auto;gap:8px;padding:12px 2px;align-items:center}
+ .calendar-booking time{grid-column:1;grid-row:1;font-size:12px;white-space:nowrap}
+ .calendar-booking .calendar-booking-name{grid-column:2;grid-row:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .calendar-booking .calendar-booking-guests{grid-column:3;grid-row:1;font-size:12px;white-space:nowrap}
+ .calendar-booking .calendar-booking-outlet{display:none}
+ .staff-shell .calendar-booking .status,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{display:inline-flex;grid-column:4;grid-row:1;align-self:center;justify-self:end;font-size:9px;padding:4px 6px}
+}
+
+/* Calendar: name and guests share the middle column; time/status center across both lines. */
+.staff-shell .calendar-booking{grid-template-columns:42px minmax(0,1fr) max-content;grid-template-rows:auto auto;gap:2px 12px;padding:12px 4px;align-items:center;min-height:56px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px!important;line-height:1.5}
+.staff-shell .calendar-booking time{grid-column:1;grid-row:1 / 3;align-self:center;text-align:center;font-size:12px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.staff-shell .calendar-booking .calendar-booking-name{grid-column:2;grid-row:1;font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.staff-shell .calendar-booking .calendar-booking-guests{grid-column:2;grid-row:2;font-size:12px;font-weight:400;line-height:1.5;color:#607783;white-space:nowrap}
+.staff-shell .calendar-booking .calendar-booking-outlet{display:none}
+.staff-shell .calendar-booking .status,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{display:inline-flex;grid-column:3;grid-row:1 / 3;align-self:center;justify-self:end;font-size:10px;line-height:1.4;padding:5px 7px;white-space:nowrap}
+
+/* Tablet cards match phones, including touch tablets in landscape. */
+@media (min-width:601px) and (max-width:1024px),(min-width:601px) and (hover:none) and (pointer:coarse){
+ .staff-shell .reservation-table[data-booking-card=true]{overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+ .staff-shell .reservation-table[data-booking-card=true] table,.staff-shell .reservation-table[data-booking-card=true] tbody{display:block;width:100%;min-width:0;white-space:normal}
+ .staff-shell .reservation-table[data-booking-card=true] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .staff-shell .reservation-table[data-booking-card=true] tbody{padding:0;gap:0}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 12px;padding:12px 14px;border:0;border-top:1px solid #e8eef1;border-radius:0;align-items:center}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td{display:block;min-width:0;padding:0;border:0;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td::before{display:none;content:none}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guest{grid-column:1;grid-row:1}
+ .staff-shell .reservation-table[data-booking-card=true] .guest-link{min-height:0;padding:0;font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests{grid-column:1;grid-row:2;font-size:13px;font-weight:400;color:#607783;text-align:left}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date{grid-column:1;grid-row:3;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font-size:13px;font-weight:400;color:#607783;font-variant-numeric:tabular-nums}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date strong{font:inherit;color:inherit}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{grid-column:1;grid-row:4;font-size:13px;font-weight:400;color:#607783}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status{grid-column:2;grid-row:1 / 4;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0!important;padding-left:10px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody tr:has(.reservation-outlet) td.reservation-status{grid-row:1 / 5}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{font-size:10px;padding:6px;gap:5px;white-space:nowrap;overflow-wrap:normal;max-width:none;line-height:1.4}
+}
+
+/* Account links live in the avatar dropdown across screen sizes. */
+.staff-profile{position:relative;flex-shrink:0;z-index:20}
+.staff-profile>summary{cursor:pointer;list-style:none;font:inherit;color:#426b7e}
+.staff-profile>summary::-webkit-details-marker{display:none}
+.staff-profile>summary:hover,.staff-profile[open]>summary{background:#d8e9f1}
+.staff-profile>summary:focus-visible{outline:2px solid #779ba9;outline-offset:3px}
+.staff-profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);min-width:180px;padding:6px;background:#fff;border:1px solid #dce6eb;border-radius:8px;box-shadow:0 8px 24px #234b5e18}
+.staff-profile-dropdown a,.staff-profile-dropdown button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:5px;background:none;color:#375866;font:inherit;font-size:13px;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.staff-profile-dropdown a:hover,.staff-profile-dropdown button:hover,.staff-profile-dropdown a:focus-visible,.staff-profile-dropdown button:focus-visible{background:#edf4f7}
+.staff-profile-dropdown button:disabled{opacity:.5;cursor:wait}
+
+/* Staff typography: a shared app font and a restrained, readable type scale. */
+.staff-shell,.staff-shell[lang=zh]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.staff-shell h1,.staff-shell h2,.staff-shell h3{font-family:inherit;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.staff-shell button,.staff-shell input,.staff-shell select,.staff-shell textarea{font-family:inherit;letter-spacing:normal}
+.staff-shell .staff-page-heading h1{font-size:30px;letter-spacing:-.025em}
+.staff-shell .section-heading h2{font-size:20px}
+.staff-shell .staff-stats strong{font-size:30px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.staff-shell .staff-stats p,.staff-shell .staff-filters label,.staff-shell .calendar-controls label{font-size:12px;line-height:1.5}
+.staff-shell .guest-link{font-size:14px;font-weight:600;line-height:1.5}
+.staff-shell .reservation-table td{font-size:13px;line-height:1.5}
+.staff-shell .reservation-table th{font-size:12px;letter-spacing:0}
+.staff-shell .staff-pagination{font-size:12px}
+.staff-shell .detail-panel h2{font-size:26px}
+.staff-shell .detail-panel dl>div{font-size:14px;line-height:1.5}
+.staff-shell .staff-login h1{font-size:36px;letter-spacing:-.025em}
+.staff-shell .staff-login label,.staff-shell .staff-login>p:not(.eyebrow){font-size:14px}
+@media(max-width:760px){
+ .staff-shell .staff-sidebar nav button{font-size:11px;font-weight:500;line-height:1.4}
+ .staff-shell .staff-page-heading h1{font-size:24px}
+ .staff-shell .section-heading h2{font-size:18px}
+ .staff-shell .staff-topbar{font-size:12px}
+ .staff-shell .staff-language select{font-size:14px}
+ .staff-shell .staff-stats strong{font-size:26px}
+ .staff-shell .section-heading p,.staff-shell .calendar-count-note{font-size:12px;line-height:1.5}
+ .staff-shell .staff-filters input,.staff-shell .staff-filters select,.staff-shell .calendar-controls select{font-size:14px}
+ .staff-shell .staff-filters>button,.staff-shell .calendar-period button,.staff-shell .calendar-view-toggle button{font-size:13px}
+ .staff-shell .calendar-period h2{font-size:17px}
+ .staff-shell .calendar-day-reservations h3{font-size:16px}
+ .staff-shell .calendar-weekdays,.staff-shell .calendar-date-count{font-size:11px}
+ .staff-shell .calendar-date-number{font-size:14px}
+ .staff-shell .calendar-booking .calendar-booking-guests,.staff-shell .calendar-booking time{font-size:13px}
+ .staff-shell .calendar-booking .status,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-status .status{font-size:11px}
+ .staff-shell .detail-panel h2{font-size:22px}
+ .staff-shell .staff-login h1{font-size:28px}
+}
+@media(max-width:600px){
+ .staff-shell .staff-page-heading .eyebrow{font-size:11px;letter-spacing:.04em}
+ .staff-shell .staff-topbar>span:first-child{font-size:11px}
+ .staff-shell .staff-stats p{font-size:11px}
+ .staff-shell .section-heading>span,.staff-shell .calendar-day-reservations .section-heading>span{font-size:11px}
+ .staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-guests,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-date,.staff-shell .reservation-table[data-booking-card=true] tbody td.reservation-outlet{font-size:13px}
+}

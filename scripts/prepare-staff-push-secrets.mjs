@@ -1,0 +1,5 @@
+// Review only: run manually after approval. Never loads .env or prints generated values.
+import fs from 'node:fs';import path from 'node:path';import {randomBytes} from 'node:crypto';import {fileURLToPath} from 'node:url';import * as webpush from 'web-push';
+process.umask(0o077);const dest=process.argv[2];const repo=fs.realpathSync(fileURLToPath(new URL('../',import.meta.url)));if(!dest||!path.isAbsolute(dest)||path.resolve(dest).startsWith(repo+path.sep)){console.error('Choose a new absolute file path outside the repository.');process.exit(1)}
+const parent=fs.realpathSync(path.dirname(dest));if(parent===repo||parent.startsWith(repo+path.sep)){console.error('Destination must be outside the repository.');process.exit(1)}
+const keys=webpush.generateVAPIDKeys();fs.writeFileSync(dest,`STAFF_PUSH_ENABLED=false\nSTAFF_PUSH_VAPID_PUBLIC_KEY=${keys.publicKey}\nSTAFF_PUSH_VAPID_PRIVATE_KEY=${keys.privateKey}\nSTAFF_PUSH_VAPID_SUBJECT=\nSTAFF_PUSH_WORKER_SECRET=${randomBytes(32).toString('hex')}\n`,{flag:'wx',mode:0o600});console.log('Created protected push configuration outside Git. Values were not printed.');

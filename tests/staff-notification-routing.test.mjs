@@ -57,3 +57,16 @@ test('Admin starts on Overview; both outlet Staff start on Today and can still n
   assert.equal(calls.length,requests);
  });
 });
+
+test('Today hides the date picker and ignores a date selected on Overview without losing other views date filters',async()=>{
+ for(const role of ['admin','ss2'])await scenario({role,requested:''},({tree,render})=>{
+  const navigate=view=>{nodes(tree).find(n=>n.type==='button'&&Array.isArray(n.props.children)&&n.props.children.includes(view)).props.onClick();tree=render()};
+  const picker=()=>nodes(tree).find(n=>n.props.placeholder==='Select a date');
+  navigate('Overview');assert.ok(picker());
+  picker().props.onChange({target:{value:'2099-02-01'}});tree=render();
+  assert.equal(nodes(tree).filter(n=>n.type==='button'&&n.props.className==='guest-link').length,0);
+  navigate("Today's reservations");assert.equal(picker(),undefined);
+  assert.equal(nodes(tree).filter(n=>n.type==='button'&&n.props.className==='guest-link').length,role==='admin'?2:1);
+  navigate('Overview');assert.equal(picker().props.value,'2099-02-01');
+ });
+});

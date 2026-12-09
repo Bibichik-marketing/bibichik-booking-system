@@ -3,6 +3,8 @@ export const staffCopy:Record<string,{zh:string;ms:string}>={
  "Today's Reservations":{zh:"今日预约",ms:"Tempahan Hari Ini"},
  "Upcoming Reservations":{zh:"即将到来的预约",ms:"Tempahan Akan Datang"},
  "Total Guests Today":{zh:"今日总人数",ms:"Jumlah Tetamu Hari Ini"},
+ "Pending Reservations":{zh:"未完成预约",ms:"Tempahan Belum Selesai"},
+ "Completed Reservations":{zh:"已完成预约",ms:"Tempahan Selesai"},
  "Expected Guests":{zh:"预计人数",ms:"Tetamu Dijangka"},
  "Pending Approval":{zh:"待审批",ms:"Menunggu Kelulusan"},
  "Guests Arrived":{zh:"已到店人数",ms:"Tetamu Telah Tiba"},

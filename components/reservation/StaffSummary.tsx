@@ -8,11 +8,16 @@ export default function StaffSummary({rows,view,now,t}:{rows:readonly SummaryBoo
   {Icon:CalendarDays,label:'Upcoming Reservations',value:totals.upcoming},
   {Icon:Clock,label:'Pending Approval',value:totals.pending},
   {Icon:Users,label:'Total Guests Today',value:totals.totalGuestsToday},
+ ]:todayView?[
+  {Icon:CalendarDays,label:'Pending Reservations',value:totals.pendingReservations},
+  {Icon:CheckCircle2,label:'Completed Reservations',value:totals.completedReservations},
+  {Icon:Users,label:'Expected Guests',value:totals.guests},
+  {Icon:Clock,label:'Pending Approval',value:totals.pending},
  ]:[
-  {Icon:CalendarDays,label:todayView?"Today's Reservations":"Today's bookings",value:totals.bookings},
-  {Icon:Users,label:todayView?'Expected Guests':'Expected guests',value:totals.guests},
-  {Icon:Clock,label:todayView?'Pending Approval':'Awaiting approval',value:totals.pending},
-  {Icon:CheckCircle2,label:todayView?'Guests Arrived':'Confirmed',value:todayView?totals.arrivedGuests:totals.confirmed},
+  {Icon:CalendarDays,label:"Today's bookings",value:totals.bookings},
+  {Icon:Users,label:'Expected guests',value:totals.guests},
+  {Icon:Clock,label:'Awaiting approval',value:totals.pending},
+  {Icon:CheckCircle2,label:'Confirmed',value:totals.confirmed},
  ];
  return <section className={`staff-stats${view==='Pending approvals'?' staff-stats-single':''}`}>{cards.map(({Icon,label,value})=><article key={label}><Icon size={18}/><p>{t(label)}</p><strong>{String(value).padStart(2,'0')}</strong></article>)}</section>;
 }

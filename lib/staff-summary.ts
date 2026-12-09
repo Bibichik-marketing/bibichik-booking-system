@@ -15,6 +15,9 @@ export function staffSummary(rows:readonly SummaryBooking[],view:string,now:Date
   (row.status!=='Pending'||!row.pending_expires_at||Date.parse(row.pending_expires_at)>now.getTime())).reduce((total,row)=>total+row.guests,0);
  const todayView=view==="Today's reservations";
  return {
+  pendingReservations:todaysRows.filter(row=>['Pending','Confirmed','Seated'].includes(row.status)&&
+   (row.status!=='Pending'||!row.pending_expires_at||Date.parse(row.pending_expires_at)>now.getTime())).length,
+  completedReservations:todaysRows.filter(row=>row.status==='Completed').length,
   upcoming,
   totalGuestsToday,
   bookings:(todayView?todaysRows.filter(row=>row.status!=='Cancelled'):todaysRows).length,

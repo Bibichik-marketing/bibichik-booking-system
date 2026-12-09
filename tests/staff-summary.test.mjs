@@ -17,7 +17,7 @@ const rows=[row('Confirmed'),row('Confirmed','2026-12-06',9),row('Confirmed','20
 test("Today counts only today's Confirmed and excludes Cancelled bookings and guests",()=>{
  const totals=staffSummary(rows,"Today's reservations",now);
  assert.equal(totals.confirmed,1);assert.equal(totals.bookings,6);assert.equal(totals.guests,15);
- assert.deepEqual(staffSummary([row('Cancelled',undefined,40)],"Today's reservations",now),{bookings:0,guests:0,pending:0,arrivedGuests:0,confirmed:0});
+ assert.deepEqual(staffSummary([row('Cancelled',undefined,40)],"Today's reservations",now),{upcoming:0,totalGuestsToday:0,bookings:0,guests:0,pending:0,arrivedGuests:0,confirmed:0});
 });
 test('Malaysia midnight rolls the daily statistics without using the browser timezone or a fixed module date',()=>{
  assert.equal(staffSummary(rows,"Today's reservations",new Date('2026-12-06T15:59:59Z')).confirmed,1);
@@ -40,7 +40,7 @@ for(const language of ['en','zh','ms'])test('Pending Approval renders exactly on
  const daily=renderToStaticMarkup(createElement(Summary,{rows,view:"Today's reservations",now,t:key=>translateStaff(language,key)}));assert.equal((daily.match(/<article/g)||[]).length,4);
 });
 test('empty summaries are zero and single-card grid cannot create empty columns at responsive breakpoints',()=>{
- assert.deepEqual(staffSummary([],"Today's reservations",now),{bookings:0,guests:0,pending:0,arrivedGuests:0,confirmed:0});
+ assert.deepEqual(staffSummary([],"Today's reservations",now),{upcoming:0,totalGuestsToday:0,bookings:0,guests:0,pending:0,arrivedGuests:0,confirmed:0});
  const css=readFileSync('app/[locale]/reserve/reserve.css','utf8');assert.match(css,/\.staff-stats\.staff-stats-single\{grid-template-columns:minmax\(0,1fr\);width:100%;max-width:100%\}/);
 });
 
@@ -55,4 +55,26 @@ test('Today cards use daily active Pending and sum guests only from today Comple
   assert.equal((html.match(/<article/g)||[]).length,4);assert.ok(html.includes('10</strong>'));assert.ok(!html.includes('<p>'+translateStaff(language,'Confirmed')+'</p>'));
  }
  assert.equal(staffSummary(fixture,"Today's reservations",new Date('2026-12-06T15:59:59Z')).arrivedGuests,20);
+});
+
+test('Overview upcoming reservations use Malaysia arrival instants and guests today exclude terminal/expired Pending',()=>{
+ const fixture=[
+ row('Confirmed',undefined,4,{reservation_time:'00:01'}),
+ row('Confirmed',undefined,6,{reservation_time:'00:00'}),
+ row('Pending',undefined,3,{reservation_time:'12:00',pending_expires_at:'2026-12-07T04:00:00Z'}),
+ row('Pending','2026-12-08',8,{reservation_time:'12:00',pending_expires_at:'2026-12-08T04:00:00Z'}),
+ row('Pending',undefined,10,{reservation_time:'12:00',pending_expires_at:now.toISOString()}),
+ row('Completed',undefined,2),row('Seated',undefined,5),
+ ...['Cancelled','Rejected','Expired','No-show','Declined'].map(status=>row(status,undefined,40,{reservation_time:'12:00'})),
+ row('Confirmed','2026-12-06',50,{reservation_time:'23:59'})];
+ const totals=staffSummary(fixture,'Overview',now);
+ assert.equal(totals.upcoming,3);assert.equal(totals.totalGuestsToday,20);assert.equal(totals.pending,2);
+ const original=JSON.stringify(fixture);
+ for(const language of ['en','zh','ms']){
+  const html=renderToStaticMarkup(createElement(Summary,{rows:fixture,view:'Overview',now,t:key=>translateStaff(language,key)}));
+  const headings=[...html.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1]);
+  assert.deepEqual(headings,["Today's Reservations",'Upcoming Reservations','Pending Approval','Total Guests Today'].map(key=>translateStaff(language,key).replaceAll("'","&#x27;")));
+  assert.ok(html.includes('03</strong>'));assert.ok(html.includes('20</strong>'));
+ }
+ assert.equal(JSON.stringify(fixture),original);
 });

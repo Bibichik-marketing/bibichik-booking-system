@@ -45,3 +45,15 @@ test('Today and Pending Approval reuse Overview card facts without references an
   }
  });
 });
+
+test('Admin starts on Overview; both outlet Staff start on Today and can still navigate explicitly',async()=>{
+ for(const role of ['admin','ss2','sunway'])await scenario({role,requested:''},({tree,render,calls})=>{
+  const heading=t=>nodes(t).find(n=>n.type==='h1')?.props.children;
+  assert.equal(heading(tree),role==='admin'?'Overview':"Today's reservations");
+  const requests=calls.length;
+  nodes(tree).find(n=>n.type==='button'&&Array.isArray(n.props.children)&&n.props.children.includes('Overview')).props.onClick();
+  tree=render();assert.equal(heading(tree),'Overview');
+  assert.equal(heading(render()),'Overview','a later render must not overwrite Staff navigation');
+  assert.equal(calls.length,requests);
+ });
+});

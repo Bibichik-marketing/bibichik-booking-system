@@ -70,3 +70,16 @@ test('Today hides the date picker and ignores a date selected on Overview withou
   navigate('Overview');assert.equal(picker().props.value,'2099-02-01');
  });
 });
+
+test('phone profile menu retains customer link and sends logout through existing auth action',async()=>{
+ for(const role of ['admin','ss2'])await scenario({role,requested:'',phone:true},async({tree,render,calls})=>{
+  const menu=nodes(tree).find(n=>n.type==='details'&&n.props.className==='staff-profile');
+  const link=nodes(menu).find(n=>n.type==='a');assert.equal(link.props.href,'/en/reserve');
+  const logout=nodes(menu).find(n=>n.type==='button'&&Array.isArray(n.props.children)&&n.props.children.includes('Sign out'));assert.ok(logout);assert.equal(logout.props.disabled,false);
+  const target={open:true,contains:()=>false};menu.props.onBlur({currentTarget:target,relatedTarget:null});assert.equal(target.open,true,'touch blur without a focus target must not prematurely hide links');
+  menu.props.onBlur({currentTarget:target,relatedTarget:{}});assert.equal(target.open,false);
+  logout.props.onClick();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls.filter(([,options])=>options?.method==='POST'&&JSON.parse(options.body).action==='logout').length,1);
+  tree=render();assert.ok(nodes(tree).some(n=>n.props.type==='password'));assert.ok(!nodes(tree).some(n=>n.type==='button'&&Array.isArray(n.props.children)&&n.props.children.includes('Sign out')));
+ });
+});

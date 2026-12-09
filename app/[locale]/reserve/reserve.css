@@ -631,3 +631,11 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 @media(max-width:760px){
  .staff-shell .staff-sidebar .brand-logo{margin-inline:auto;align-self:center;float:none}
 }
+
+/* Keep the profile menu comfortably tappable on phones. */
+@media(max-width:760px){
+ .staff-shell .staff-topbar{grid-template-columns:minmax(0,1fr) minmax(0,146px) 44px}
+ .staff-shell .staff-profile>summary{width:44px;height:44px;font-size:13px}
+ .staff-profile-dropdown{max-width:calc(100vw - 24px)}
+ .staff-profile-dropdown a,.staff-profile-dropdown button{font-size:14px}
+}

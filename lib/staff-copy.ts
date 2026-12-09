@@ -1,5 +1,9 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "Today's Reservations":{zh:"今日预约",ms:"Tempahan Hari Ini"},
+ "Expected Guests":{zh:"预计人数",ms:"Tetamu Dijangka"},
+ "Pending Approval":{zh:"待审批",ms:"Menunggu Kelulusan"},
+ "Guests Arrived":{zh:"已到店人数",ms:"Tetamu Telah Tiba"},
  "Profile menu":{zh:"个人菜单",ms:"Menu profil"},
  "Reservation pages":{zh:"预约分页",ms:"Halaman tempahan"},
  "Previous":{zh:"上一页",ms:"Sebelumnya"},

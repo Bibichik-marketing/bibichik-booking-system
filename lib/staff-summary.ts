@@ -9,7 +9,8 @@ export function staffSummary(rows:readonly SummaryBooking[],view:string,now:Date
  return {
   bookings:(todayView?todaysRows.filter(row=>row.status!=='Cancelled'):todaysRows).length,
   guests:todaysRows.filter(row=>!['Declined','Cancelled','No-show'].includes(row.status)).reduce((total,row)=>total+row.guests,0),
-  pending:activePending.length,
+  pending:(todayView?activePending.filter(row=>row.reservation_date===today):activePending).length,
+  arrivedGuests:todaysRows.filter(row=>row.status==='Completed').reduce((total,row)=>total+row.guests,0),
   confirmed:(todayView?todaysRows:rows).filter(row=>row.status==='Confirmed').length,
  };
 }

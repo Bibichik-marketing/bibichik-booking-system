@@ -38,3 +38,11 @@ test('assigned-outlet Staff cannot see an outlet selector or another outlet book
  const nodes=render();assert.ok(!nodes.some(n=>n.type==='select'));assert.ok(!nodes.some(n=>n.props.className==='calendar-booking-outlet'));assert.equal(nodes.filter(n=>n.props.className==='calendar-booking').length,2);assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Month')));assert.ok(nodes.some(n=>n.props.children===translateStaff(language,'Booking counts exclude Cancelled and Rejected reservations.')));
  });
 });
+
+test('Admin calendar cards show each outlet while the existing outlet filter remains available',async()=>{
+ for(const language of ['en','zh','ms'])await calendarScenario({language,t:k=>translateStaff(language,k)},({render})=>{
+  const nodes=render(),outlets=nodes.filter(n=>n.props.className==='calendar-booking-outlet').map(n=>n.props.children);
+  assert.deepEqual(outlets,['SS2','Sunway 163','SS2'].map(k=>translateStaff(language,k)));
+  assert.ok(nodes.some(n=>n.type==='select'));
+ });
+});

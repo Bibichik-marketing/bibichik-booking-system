@@ -639,3 +639,8 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
  .staff-profile-dropdown{max-width:calc(100vw - 24px)}
  .staff-profile-dropdown a,.staff-profile-dropdown button{font-size:14px}
 }
+
+/* Admin calendar entries include their outlet below the guest count. */
+.staff-shell .calendar-booking:has(.calendar-booking-outlet){grid-template-rows:auto auto auto}
+.staff-shell .calendar-booking .calendar-booking-outlet{display:block;grid-column:2;grid-row:3;font-size:12px;line-height:1.5;color:#607783;white-space:normal;overflow-wrap:anywhere}
+.staff-shell .calendar-booking:has(.calendar-booking-outlet) time,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{grid-row:1 / 4;align-self:center}

@@ -16,3 +16,19 @@ test('secret preparation writes separate environment lines securely without gene
 test('new/escalation push tags deduplicate retries separately and include only a validated opaque booking ID',()=>{const id='00000000-0000-4000-8000-000000000001';for(const kind of ['new','escalation']){const a=pushMessage(kind,'en','synthetic-event',id),b=pushMessage(kind,'en','synthetic-event',id);assert.deepEqual(a,b);assert.equal(a.reservationId,id);assert.deepEqual(Object.keys(a).sort(),['body','reservationId','tag','title']);}assert.notEqual(pushMessage('new','en','synthetic-event').tag,pushMessage('escalation','en','synthetic-event').tag);assert.equal(pushMessage('new','en','synthetic-event','https://evil.invalid').reservationId,undefined);});
 test('notification taps open only the fixed Staff route for the validated reservation and never acknowledge automatically',async()=>{for(const existing of [false,true]){const handlers={},opened=[],navigated=[];let focused=0,done;const id='00000000-0000-4000-8000-000000000001';const client={url:'https://example.invalid/staff',async navigate(path){navigated.push(path);return this},async focus(){focused++}};const self={location:{origin:'https://example.invalid'},clients:{async matchAll(){return existing?[client]:[]},async openWindow(path){opened.push(path)}},addEventListener(name,fn){handlers[name]=fn}};vm.runInNewContext(readFileSync('public/staff/sw.js','utf8'),{self,URL,encodeURIComponent,fetch:()=>assert.fail('notification tap must not acknowledge or call API')});handlers.notificationclick({notification:{data:{reservationId:id,url:'https://evil.invalid'},close(){}},waitUntil:p=>done=p});await done;assert.deepEqual(existing?navigated:opened,['/staff?reservation='+id]);assert.equal(focused,existing?1:0);}});
 test('invalid push destination identifiers cannot become navigation URLs',async()=>{for(const reservationId of ['../api/staff','https://evil.invalid','bad',null]){const handlers={},opened=[];let done;const self={location:{origin:'https://example.invalid'},clients:{async matchAll(){return []},async openWindow(path){opened.push(path)}},addEventListener(name,fn){handlers[name]=fn}};vm.runInNewContext(readFileSync('public/staff/sw.js','utf8'),{self,URL,encodeURIComponent});handlers.notificationclick({notification:{data:{reservationId,url:'https://evil.invalid'},close(){}},waitUntil:p=>done=p});await done;assert.deepEqual(opened,['/staff']);}});
+
+test('simplified copy and named reminder use distinct stable tags without exposing names in notification navigation data',()=>{
+ assert.equal(pushMessage('new','en','event').body,'You have a new reservation.');
+ const id='00000000-0000-4000-8000-000000000001';
+ const reminder=pushMessage('reminder','en','event',id,'Amelia Tan');
+ assert.equal(reminder.body,'Amelia Tan’s reservation is in 30 minutes.');assert.equal(reminder.title,'BiBiChik');
+ assert.notEqual(reminder.tag,pushMessage('new','en','event',id).tag);assert.equal(reminder.reservationId,id);assert.equal(reminder.customerName,undefined);
+ for(const lang of ['en','zh','ms'])assert.ok(pushMessage('reminder',lang,'event',id,'Amelia Tan').body.includes('30'));
+ assert.ok(!pushMessage('reminder','en','event',id,'Amelia\nTan\u202e').body.includes('\u202e'));
+});
+test('worker routes reminder leases through dedicated revalidation and completion RPCs',async()=>{
+ const calls=[],sends=[],id='00000000-0000-4000-8000-000000000001';
+ const rpc=async(name,args)=>{calls.push([name,args]);return name==='staff_push_claim_v1'?[{id:'reminder',lease:'lease',channel:'reminder'}]:name==='staff_push_reminder_prepare_v1'?{...job,kind:'reminder',customerName:'Amelia Tan',reservationId:id}:null};
+ await deliverStaffPush(rpc,env,async(_sub,payload)=>{sends.push(JSON.parse(payload));return {}});
+ assert.equal(calls[1][0],'staff_push_reminder_prepare_v1');assert.equal(calls.at(-1)[0],'staff_push_reminder_finish_v1');assert.equal(sends[0].body,'Amelia Tan’s reservation is in 30 minutes.');
+});

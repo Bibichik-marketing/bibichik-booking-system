@@ -1,5 +1,6 @@
 export type StaffLanguage="en"|"zh"|"ms";
 export const staffCopy:Record<string,{zh:string;ms:string}>={
+ "Staff notifications are enabled by default. Allow notifications on your device to receive them.":{zh:"员工通知默认开启，请允许此设备接收通知。",ms:"Pemberitahuan kakitangan diaktifkan secara lalai. Benarkan pemberitahuan pada peranti anda untuk menerimanya."},
  "Today's Reservations":{zh:"今日预约",ms:"Tempahan Hari Ini"},
  "Upcoming Reservations":{zh:"即将到来的预约",ms:"Tempahan Akan Datang"},
  "Total Guests Today":{zh:"今日总人数",ms:"Jumlah Tetamu Hari Ini"},

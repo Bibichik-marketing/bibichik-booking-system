@@ -19,14 +19,6 @@ test('in-place language URLs preserve query flags and private status fragment wi
  for(const language of customerLanguages){assert.equal(customerLanguageUrl('https://example.invalid/en/reserve?demo=1',language.code),'/'+language.code+'/reserve?demo=1');assert.equal(customerLanguageUrl('https://example.invalid/zh/status#synthetic-private-fragment',language.code),'/'+language.code+'/status#synthetic-private-fragment');assert.equal(customerLocale('/'+language.code+'/reserve','en'),language.code);}
  assert.equal(customerLocale('/staff','ms'),'ms');assert.equal(customerLocale(null,'en'),'en');assert.throws(()=>customerLanguageUrl('https://example.invalid/en/reserve','xx'));assert.throws(()=>customerLanguageUrl('https://example.invalid/staff','en'));
 });
-test('customer hook switches through supported native history, preserves existing state and never writes customer data to storage',async()=>{
- const pathnameUrl=uri('export let pathname="/en/reserve";export const usePathname=()=>pathname;export function changePath(p){pathname=p}');
- const map={'react':uri('export const useEffect=()=>{}'),'next/navigation':pathnameUrl,'@/lib/customer-language':languageUrl,'@/lib/reservation-copy':uri(compile('lib/reservation-copy.ts')),'@/lib/status-copy':uri(compile('lib/status-copy.ts'))};
- const hook=await import(uri(compile('components/reservation/useCustomerLocale.ts').replace(/from (['"])(.*?)\1/g,(_a,_q,name)=>'from '+JSON.stringify(map[name]??name))));
- const {changePath}=await import(pathnameUrl);const previous=globalThis.window;const calls=[];globalThis.window={location:{href:'https://example.invalid/en/reserve?demo=1'},history:{replaceState(...args){calls.push(args)}}};
- try{const current=hook.useCustomerLocale('en');current.switchLocale('zh');assert.deepEqual(calls,[[null,'','/zh/reserve?demo=1']]);changePath('/zh/reserve');assert.equal(hook.useCustomerLocale('en').locale,'zh');assert.equal(hook.useCustomerLocale('ms',true).locale,'ms');hook.useCustomerLocale('ms',true).switchLocale('ja');assert.equal(calls.length,1);}finally{if(previous===undefined)delete globalThis.window;else globalThis.window=previous;}
- const source=readFileSync('components/reservation/useCustomerLocale.ts','utf8');assert.ok(source.includes('CUSTOMER_LANGUAGE_KEY'));assert.ok(!source.includes('sessionStorage'));
-});
 
 test('Safari null-target blur cannot close disclosure before touch option click; keyboard outside blur still closes',async()=>{const map={...imports,react:uri('export const useEffect=()=>{};export const useRef=()=>({current:null})')};const {default:Component}=await import(uri(compile('components/reservation/CustomerLanguageSelector.tsx').replace(/from (['"])(.*?)\1/g,(_a,_q,name)=>'from '+JSON.stringify(map[name]??name))));const selected=[];const tree=Component({locale:'en',onSelect:code=>selected.push(code)});const details={open:true,contains:target=>target==='inside'};tree.props.onBlur({currentTarget:details,relatedTarget:null});assert.equal(details.open,true);tree.props.onBlur({currentTarget:details,relatedTarget:'inside'});assert.equal(details.open,true);const list=tree.props.children[1];for(const item of list.props.children)item.props.children.props.onClick();assert.deepEqual(selected,['en','zh','ms','ko','ja']);tree.props.onBlur({currentTarget:details,relatedTarget:'outside'});assert.equal(details.open,false)});
 
@@ -52,11 +44,16 @@ test('automatic locale selection preserves ad query flags and private fragments 
   Object.defineProperty(globalThis,'document',{configurable:true,value:{documentElement:{},title:''}});
   useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());
   assert.deepEqual(calls[0],[null,'','/zh/reserve?utm_source=facebook&fbclid=synthetic#fragment']);
-  const hook=useCustomerLocale('en');react.effects.splice(0);hook.switchLocale('ms');assert.equal([...saved.values()][0],'ms');
+  saved.set('bbc-customer-language','ms');
   calls.length=0;useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());
-  assert.equal(calls[0][2],'/ms/reserve?utm_source=facebook&fbclid=synthetic#fragment');
+  assert.equal(calls[0][2],'/zh/reserve?utm_source=facebook&fbclid=synthetic#fragment');
   calls.length=0;useCustomerLocale('en',true);react.effects.splice(0).forEach(f=>f());assert.equal(calls.length,0);
   assert.deepEqual([...saved.keys()],['bbc-customer-language']);
  }finally{for(const k of keys){const descriptor=previous.get(k);if(descriptor)Object.defineProperty(globalThis,k,descriptor);else delete globalThis[k]}}
  assert.equal(effects.length,0);
+});
+
+test('customer reservation and status pages expose no manual language selector; embedded Staff locale stays explicit',()=>{
+ for(const file of ['Reservation.tsx','BookingStatus.tsx'])assert.ok(!readFileSync('components/reservation/'+file,'utf8').includes('CustomerLanguageSelector'));
+ const hook=readFileSync('components/reservation/useCustomerLocale.ts','utf8');assert.ok(!hook.includes('localStorage'));assert.ok(!hook.includes('switchLocale'));assert.ok(hook.includes('if(embedded)return'));
 });

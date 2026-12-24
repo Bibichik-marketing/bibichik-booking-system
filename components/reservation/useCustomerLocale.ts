@@ -12,5 +12,6 @@ export function useCustomerLocale(initialLocale:string,embedded=false){
  },[embedded,initialLocale]);
  const pathname=usePathname();const locale=embedded?initialLocale:customerLocale(pathname,initialLocale);
  useEffect(()=>{if(embedded)return;document.documentElement.lang=locale;document.title=`${pathname?.includes('/status')?statusCopy[locale][0]:reservationCopy[locale][0]} | BiBiChik Nyonya Restaurant`;},[locale,embedded,pathname]);
- return {locale};
+ function switchLocale(next:string){if(!embedded)window.history.replaceState(null,'',customerLanguageUrl(window.location.href,next));}
+ return {locale,switchLocale};
 }

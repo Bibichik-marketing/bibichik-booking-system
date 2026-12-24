@@ -53,7 +53,19 @@ test('automatic locale selection preserves ad query flags and private fragments 
  assert.equal(effects.length,0);
 });
 
-test('customer reservation and status pages expose no manual language selector; embedded Staff locale stays explicit',()=>{
- for(const file of ['Reservation.tsx','BookingStatus.tsx'])assert.ok(!readFileSync('components/reservation/'+file,'utf8').includes('CustomerLanguageSelector'));
- const hook=readFileSync('components/reservation/useCustomerLocale.ts','utf8');assert.ok(!hook.includes('localStorage'));assert.ok(!hook.includes('switchLocale'));assert.ok(hook.includes('if(embedded)return'));
+test('customer pages retain manual language selectors alongside system default; embedded Staff locale stays explicit',()=>{
+ for(const file of ['Reservation.tsx','BookingStatus.tsx'])assert.ok(readFileSync('components/reservation/'+file,'utf8').includes('CustomerLanguageSelector'));
+ const hook=readFileSync('components/reservation/useCustomerLocale.ts','utf8');assert.ok(!hook.includes('localStorage'));assert.ok(hook.includes('switchLocale'));assert.ok(hook.includes('if(embedded)return'));
+});
+
+test('manual language selection changes only the locale URL and does not persist an override of the system default',async()=>{
+ const pathnameUrl=uri('export const usePathname=()=>"/en/reserve";');
+ const map={react:uri('export const useEffect=()=>{}'),'next/navigation':pathnameUrl,'@/lib/customer-language':languageUrl,'@/lib/reservation-copy':uri(compile('lib/reservation-copy.ts')),'@/lib/status-copy':uri(compile('lib/status-copy.ts'))};
+ const {useCustomerLocale}=await import(uri(compile('components/reservation/useCustomerLocale.ts').replace(/from (['"])(.*?)\1/g,(_a,_q,name)=>'from '+JSON.stringify(map[name]??name))));
+ const previous=globalThis.window,calls=[];
+ globalThis.window={location:{href:'https://example.invalid/en/reserve?utm_source=facebook#fragment'},history:{replaceState(...args){calls.push(args)}}};
+ try{
+  useCustomerLocale('en').switchLocale('ms');assert.deepEqual(calls,[[null,'','/ms/reserve?utm_source=facebook#fragment']]);
+  useCustomerLocale('en',true).switchLocale('zh');assert.equal(calls.length,1);
+ }finally{if(previous===undefined)delete globalThis.window;else globalThis.window=previous}
 });

@@ -8,7 +8,7 @@ export function reservationTrackingAllowed(location:Pick<Location,'hostname'|'pa
 }
 export function startReservationPixel(){
  if(typeof window==='undefined'||!reservationTrackingAllowed(window.location))return;
- try{if(localStorage.getItem(META_CONSENT_KEY)!=='granted')return;}catch{return;}
+ try{if(localStorage.getItem(META_CONSENT_KEY)==='denied')return;}catch{return;}
  const w=window as PixelWindow;
  if(!w.fbq){
   type Queue=Pixel & {callMethod?:Pixel;queue:unknown[][];push?:Pixel;loaded:boolean;version:string};
@@ -29,7 +29,7 @@ export function startReservationPixel(){
 }
 export function trackReservationLead(id:string){
  if(typeof window==='undefined'||!reservationTrackingAllowed(window.location)||!/^[0-9a-f-]{36}$/i.test(id))return;
- try{if(localStorage.getItem(META_CONSENT_KEY)!=='granted')return;}catch{return;}
+ try{if(localStorage.getItem(META_CONSENT_KEY)==='denied')return;}catch{return;}
  try{
   startReservationPixel();const w=window as PixelWindow;if(!w.fbq)return;
   const key='bbc-meta-lead-'+id;w.bbcMetaLeads??=new Set();

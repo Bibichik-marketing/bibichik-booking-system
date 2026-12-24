@@ -15,12 +15,12 @@ export default function ReservationPixel({locale}:{locale:string}){
  const currentLocale=customerLocale(usePathname(),locale);const c=copy[currentLocale]??copy.en;
  useEffect(()=>{
   if(!reservationTrackingAllowed(window.location))return;
-  const timer=setTimeout(()=>{let saved=null;try{saved=localStorage.getItem(META_CONSENT_KEY)}catch{/* Ask again when storage is unavailable. */}setChoice(saved);setReady(true);if(saved==='granted')startReservationPixel()},0);
+  const timer=setTimeout(()=>{let saved='granted';try{saved=localStorage.getItem(META_CONSENT_KEY)==='denied'?'denied':'granted'}catch{/* Keep the footer available when storage is unavailable. */}setChoice(saved);setReady(true);if(saved==='granted')startReservationPixel()},0);
   const lead=(event:Event)=>{const id=(event as CustomEvent).detail;if(typeof id==='string')trackReservationLead(id)};
   window.addEventListener(META_LEAD_EVENT,lead);
   return()=>{clearTimeout(timer);window.removeEventListener(META_LEAD_EVENT,lead)};
  },[]);
  function choose(value:string){try{localStorage.setItem(META_CONSENT_KEY,value)}catch{return;}setChoice(value);if(value==='granted')startReservationPixel();else revokeReservationPixel()}
  if(!ready)return null;
- return <aside className="reservation-privacy" aria-label={c[0]}>{choice===null?<><strong>{c[0]}</strong><p>{c[1]} <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a></p><div><button type="button" onClick={()=>choose('granted')}>{c[2]}</button><button type="button" onClick={()=>choose('denied')}>{c[3]}</button></div></>:<details><summary>{c[4]}</summary><p>{c[1]}</p><button type="button" onClick={()=>choose(choice==='granted'?'denied':'granted')}>{choice==='granted'?c[5]:c[2]}</button></details>}</aside>;
+ return <aside className="reservation-privacy" aria-label={c[0]}><details><summary>{c[4]}</summary><p>{c[1]} <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a></p><button type="button" onClick={()=>choose(choice==='granted'?'denied':'granted')}>{choice==='granted'?c[5]:c[2]}</button></details></aside>;
 }

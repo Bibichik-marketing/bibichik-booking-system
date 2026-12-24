@@ -9,15 +9,15 @@ test('production reservation scope excludes staff, private status, previews, loc
  for(const hostname of ['localhost','sc5jbn7m61.preview.c39.airoapp.ai','evil.invalid'])assert.equal(pixel.reservationTrackingAllowed({...location,hostname}),false);
  assert.equal(pixel.reservationTrackingAllowed({...location,search:'?demo=1'}),false);
 });
-test('consent blocks all Meta loading; permitted PageView and successful Leads deduplicate and revoke stops sending',()=>{
+test('saved opt-out blocks Meta; default PageView and successful Leads deduplicate and revoke stops sending',()=>{
  const keys=['window','document','localStorage','sessionStorage'],original=new Map(keys.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
  const stored=new Map(),session=new Map(),calls=[],scripts=[];
  const local={getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v)};
  const w={location:{hostname:'sc5jbn7m61.c39.airoapp.ai',pathname:'/en/reserve',search:''},fbq:(...args)=>calls.push(args)};
  try{
   for(const [k,value] of Object.entries({window:w,localStorage:local,sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v)},document:{getElementById:k=>scripts.find(s=>s.id===k),createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}}}))Object.defineProperty(globalThis,k,{value,configurable:true,writable:true});
-  pixel.startReservationPixel();pixel.trackReservationLead(id);assert.equal(calls.length,0);assert.equal(scripts.length,0);
-  stored.set(pixel.META_CONSENT_KEY,'granted');pixel.startReservationPixel();pixel.startReservationPixel();
+  stored.set(pixel.META_CONSENT_KEY,'denied');pixel.startReservationPixel();pixel.trackReservationLead(id);assert.equal(calls.length,0);assert.equal(scripts.length,0);
+  stored.delete(pixel.META_CONSENT_KEY);pixel.startReservationPixel();pixel.startReservationPixel();
   assert.equal(scripts.length,1);assert.equal(calls.filter(c=>c[2]==='PageView').length,1);
   pixel.trackReservationLead(id);pixel.trackReservationLead(id);pixel.trackReservationLead('bad');
   const leads=calls.filter(c=>c[2]==='Lead');assert.equal(leads.length,1);assert.deepEqual(leads[0],['trackSingle','2421125865297745','Lead',{content_name:'Reservation request'},{eventID:'reservation-'+id}]);

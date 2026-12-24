@@ -32,7 +32,7 @@ test('customer default language follows saved preference, regional system langua
 });
 
 test('automatic locale selection preserves ad query flags and private fragments without reloading; embedded Staff is untouched',async()=>{
- const effects=[],reactUrl=uri('export const effects=[];export const useEffect=f=>effects.push(f);');
+ const effects=[],reactUrl=uri('export const effects=[];let state=null;export const useState=()=>[state,v=>state=v];export const useEffect=f=>effects.push(f);');
  const react=await import(reactUrl),pathUrl=uri('export const usePathname=()=>"/en/reserve";');
  const map={react:reactUrl,'next/navigation':pathUrl,'@/lib/customer-language':languageUrl,'@/lib/reservation-copy':uri(compile('lib/reservation-copy.ts')),'@/lib/status-copy':uri(compile('lib/status-copy.ts'))};
  const {useCustomerLocale}=await import(uri(compile('components/reservation/useCustomerLocale.ts').replace(/from (['"])(.*?)\1/g,(_a,_q,name)=>'from '+JSON.stringify(map[name]??name))));
@@ -42,10 +42,14 @@ test('automatic locale selection preserves ad query flags and private fragments 
   Object.defineProperty(globalThis,'window',{configurable:true,value:{location,localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},history:{replaceState(...args){calls.push(args)}}}});
   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{languages:['zh-MY'],language:'zh-MY'}});
   Object.defineProperty(globalThis,'document',{configurable:true,value:{documentElement:{},title:''}});
-  useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());
+  useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());await new Promise(resolve=>setTimeout(resolve,5));
   assert.deepEqual(calls[0],[null,'','/zh/reserve?utm_source=facebook&fbclid=synthetic#fragment']);
+  const detected=useCustomerLocale('en');react.effects.splice(0);
+  assert.equal(detected.locale,'zh','visible copy must update even when the router pathname still reports /en/reserve');
+  detected.switchLocale('ja');assert.equal(useCustomerLocale('en').locale,'ja');react.effects.splice(0);
+
   saved.set('bbc-customer-language','ms');
-  calls.length=0;useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());
+  calls.length=0;useCustomerLocale('en');react.effects.splice(0).forEach(f=>f());await new Promise(resolve=>setTimeout(resolve,5));
   assert.equal(calls[0][2],'/zh/reserve?utm_source=facebook&fbclid=synthetic#fragment');
   calls.length=0;useCustomerLocale('en',true);react.effects.splice(0).forEach(f=>f());assert.equal(calls.length,0);
   assert.deepEqual([...saved.keys()],['bbc-customer-language']);
@@ -60,7 +64,7 @@ test('customer pages retain manual language selectors alongside system default; 
 
 test('manual language selection changes only the locale URL and does not persist an override of the system default',async()=>{
  const pathnameUrl=uri('export const usePathname=()=>"/en/reserve";');
- const map={react:uri('export const useEffect=()=>{}'),'next/navigation':pathnameUrl,'@/lib/customer-language':languageUrl,'@/lib/reservation-copy':uri(compile('lib/reservation-copy.ts')),'@/lib/status-copy':uri(compile('lib/status-copy.ts'))};
+ const map={react:uri('export const useEffect=()=>{};export const useState=v=>[v,()=>{}]'),'next/navigation':pathnameUrl,'@/lib/customer-language':languageUrl,'@/lib/reservation-copy':uri(compile('lib/reservation-copy.ts')),'@/lib/status-copy':uri(compile('lib/status-copy.ts'))};
  const {useCustomerLocale}=await import(uri(compile('components/reservation/useCustomerLocale.ts').replace(/from (['"])(.*?)\1/g,(_a,_q,name)=>'from '+JSON.stringify(map[name]??name))));
  const previous=globalThis.window,calls=[];
  globalThis.window={location:{href:'https://example.invalid/en/reserve?utm_source=facebook#fragment'},history:{replaceState(...args){calls.push(args)}}};

@@ -644,3 +644,9 @@ body{background:#f8f7f3}.reserve{max-width:1040px;padding-top:26px}.reserve>head
 .staff-shell .calendar-booking:has(.calendar-booking-outlet){grid-template-rows:auto auto auto}
 .staff-shell .calendar-booking .calendar-booking-outlet{display:block;grid-column:2;grid-row:3;font-size:12px;line-height:1.5;color:#607783;white-space:normal;overflow-wrap:anywhere}
 .staff-shell .calendar-booking:has(.calendar-booking-outlet) time,.staff-shell .calendar-booking:has(.calendar-booking-outlet) .status{grid-row:1 / 4;align-self:center}
+
+.reservation-privacy{max-width:760px;margin:16px auto;padding:14px 20px;background:#fff;border:1px solid #dce6eb;border-radius:8px;color:#375866;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.reservation-privacy p{margin:6px 0 10px}.reservation-privacy a{color:inherit;text-decoration:underline}
+.reservation-privacy div{display:flex;gap:8px}.reservation-privacy button{min-height:44px;padding:8px 16px;border:1px solid #9bbbc9;border-radius:5px;background:#edf4f7;color:#294957;font:inherit;cursor:pointer}
+.reservation-privacy summary{cursor:pointer}
+@media(max-width:600px){.reservation-privacy{margin:10px 12px;padding:12px;font-size:12px}}

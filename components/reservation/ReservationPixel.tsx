@@ -1,4 +1,6 @@
 'use client';
+import {usePathname} from 'next/navigation';
+import {customerLocale} from '@/lib/customer-language';
 import {useEffect,useState} from 'react';
 import {META_CONSENT_KEY,META_LEAD_EVENT,reservationTrackingAllowed,startReservationPixel,trackReservationLead,revokeReservationPixel} from '@/lib/meta-reservation-pixel';
 const copy:Record<string,string[]>={
@@ -10,7 +12,7 @@ const copy:Record<string,string[]>={
 };
 export default function ReservationPixel({locale}:{locale:string}){
  const [choice,setChoice]=useState<string|null>(null),[ready,setReady]=useState(false);
- const c=copy[locale]??copy.en;
+ const currentLocale=customerLocale(usePathname(),locale);const c=copy[currentLocale]??copy.en;
  useEffect(()=>{
   if(!reservationTrackingAllowed(window.location))return;
   const timer=setTimeout(()=>{let saved=null;try{saved=localStorage.getItem(META_CONSENT_KEY)}catch{/* Ask again when storage is unavailable. */}setChoice(saved);setReady(true);if(saved==='granted')startReservationPixel()},0);

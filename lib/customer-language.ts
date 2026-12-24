@@ -12,3 +12,10 @@ export function customerLanguageUrl(href:string,locale:string){
  const url=new URL(href);if(!/^\/(en|zh|ms|ko|ja)\/(reserve|status)\/?$/.test(url.pathname))throw Error('Unsupported customer page');
  url.pathname=url.pathname.replace(/^\/[^/]+/,`/${locale}`);return url.pathname+url.search+url.hash;
 }
+
+export const CUSTOMER_LANGUAGE_KEY='bbc-customer-language';
+export function preferredCustomerLanguage(saved:string|null,languages:readonly string[]){
+ if(customerLanguages.some(language=>language.code===saved))return saved!;
+ for(const language of languages){const code=language.toLowerCase().split(/[-_]/)[0];if(customerLanguages.some(item=>item.code===code))return code;}
+ return 'en';
+}
